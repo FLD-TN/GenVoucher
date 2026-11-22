@@ -10,7 +10,10 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
-/** Right click = open, shift + right click = see the rewards. A voucher is never placed as a block. */
+/**
+ * Left click = open, right click = see the rewards (owner 22/11/2026: in every GenPvP menu / item, left click opens,
+ * right click previews). A voucher is never placed as a block and never breaks one.
+ */
 public final class VoucherListener implements Listener {
 
     private final GenVoucherPlugin plugin;
@@ -21,7 +24,9 @@ public final class VoucherListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onUse(PlayerInteractEvent event) {
-        if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        boolean left = event.getAction() == Action.LEFT_CLICK_AIR || event.getAction() == Action.LEFT_CLICK_BLOCK;
+        boolean right = event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK;
+        if (!left && !right) return;
         EquipmentSlot hand = event.getHand();
         if (hand == null) return;
         ItemStack it = event.getItem();
@@ -36,11 +41,16 @@ public final class VoucherListener implements Listener {
             plugin.messages().send(p, "unknown");
             return;
         }
-        if (p.isSneaking()) {
+        if (right) {
             new PreviewMenu(plugin, p, v, 0).open();
             return;
         }
         plugin.open(p, v, hand);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onBreak(org.bukkit.event.block.BlockBreakEvent event) {
+        if (plugin.idOf(event.getPlayer().getInventory().getItemInMainHand()) != null) event.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
