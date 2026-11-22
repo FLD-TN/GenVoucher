@@ -7,7 +7,7 @@
 # combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
 type: RANDOM
 material: PAPER
-name: '&#55FFFFPhiếu Máy Ngẫu Nhiên (Hiếm)'
+name: '&#55FFFFPhiếu Generators Ngẫu Nhiên (Hiếm)'
 glint: true
 combat-block: true
 rewards:

@@ -3,7 +3,7 @@ version: '${version}'
 main: com.dex.genvoucher.GenVoucherPlugin
 api-version: '1.21'
 author: Dex
-description: GenPvP vouchers - Hòm KOTH, Hòm Bang Hội Chiến, phiếu máy / totem ngẫu nhiên, phiếu bộ đồ
+description: GenPvP vouchers - Hòm KOTH, Hòm Bang Hội Chiến, phiếu Generators / totem ngẫu nhiên, phiếu bộ đồ
 depend: [GenCore]
 softdepend: [GenItems]
 
