@@ -1,0 +1,141 @@
+# Voucher Hòm Bang Hội Chiến (mỗi thành viên bang thắng nhận 1, theo StrongholdLootBox của Pika). type: LOOTBOX (mở ra picks phần thưởng theo weight, unique-picks: false = có thể trùng),
+#   RANDOM (1 phần thưởng theo weight), FIXED (mọi phần thưởng).
+# Phần thưởng: gear (material + enchants, kiểu hiển thị GenItems), gear-template ('ARMOR:id' của GenItems),
+#   gencore ('gen <id>', 'totem <id>', 'tactical <id>', 'bomb <id>', 'block <id>'...), voucher (<id> voucher khác),
+#   command (lệnh console, %player% %amount%, kèm display để hiện trong menu), item (item vanilla).
+# weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
+# combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
+type: LOOTBOX
+picks: 5
+unique-picks: false
+material: ENDER_CHEST
+name: '&#B57BFFHòm Bang Hội Chiến'
+glint: true
+lore-top:
+  - '&7Phần thưởng cho bang thắng Bang Hội Chiến'
+combat-block: true
+rewards:
+  diamond-helmet:
+    weight: 45
+    gear:
+      material: DIAMOND_HELMET
+      enchants:
+        protection: 4
+        unbreaking: 3
+  diamond-chestplate:
+    weight: 45
+    gear:
+      material: DIAMOND_CHESTPLATE
+      enchants:
+        protection: 4
+        unbreaking: 3
+  diamond-leggings:
+    weight: 45
+    gear:
+      material: DIAMOND_LEGGINGS
+      enchants:
+        protection: 4
+        unbreaking: 3
+  diamond-boots:
+    weight: 45
+    gear:
+      material: DIAMOND_BOOTS
+      enchants:
+        protection: 4
+        unbreaking: 3
+  diamond-sword:
+    weight: 45
+    gear:
+      material: DIAMOND_SWORD
+      enchants:
+        sharpness: 4
+        unbreaking: 3
+  diamond-axe:
+    weight: 35
+    gear:
+      material: DIAMOND_AXE
+      enchants:
+        sharpness: 4
+        unbreaking: 3
+  diamond-pickaxe:
+    weight: 35
+    gear:
+      material: DIAMOND_PICKAXE
+      enchants:
+        efficiency: 4
+        unbreaking: 3
+  netherite-helmet:
+    weight: 10
+    gear:
+      material: NETHERITE_HELMET
+      enchants:
+        protection: 4
+        unbreaking: 3
+  netherite-chestplate:
+    weight: 10
+    gear:
+      material: NETHERITE_CHESTPLATE
+      enchants:
+        protection: 4
+        unbreaking: 3
+  netherite-leggings:
+    weight: 10
+    gear:
+      material: NETHERITE_LEGGINGS
+      enchants:
+        protection: 4
+        unbreaking: 3
+  netherite-boots:
+    weight: 10
+    gear:
+      material: NETHERITE_BOOTS
+      enchants:
+        protection: 4
+        unbreaking: 3
+  netherite-sword:
+    weight: 8
+    gear:
+      material: NETHERITE_SWORD
+      enchants:
+        sharpness: 5
+        fire_aspect: 2
+        unbreaking: 3
+  netherite-axe:
+    weight: 6
+    gear:
+      material: NETHERITE_AXE
+      enchants:
+        sharpness: 5
+        unbreaking: 3
+  netherite-pickaxe:
+    weight: 6
+    gear:
+      material: NETHERITE_PICKAXE
+      enchants:
+        efficiency: 5
+        unbreaking: 3
+  rune:
+    weight: 35
+    gencore: 'tactical instant-enchantment-rune'
+  random-totem:
+    weight: 90
+    voucher: 'totem-ngau-nhien'
+  gen-epic:
+    weight: 10
+    voucher: 'may-su-thi'
+  gen-legendary:
+    weight: 2
+    rare: true
+    voucher: 'may-huyen-thoai'
+  # Chìa khoá crate (ExcellentCrates): sửa id chìa trong lệnh cho đúng server
+  vote-key:
+    weight: 100
+    amount: 1-2
+    command: 'crate key give %player% vote %amount%'
+    display: { material: TRIPWIRE_HOOK, name: '&bVoting Crate Key' }
+  eternal-key:
+    weight: 2
+    rare: true
+    amount: 2
+    command: 'crate key give %player% eternal %amount%'
+    display: { material: TRIPWIRE_HOOK, name: '&6Eternal Crate Key' }

@@ -1,0 +1,19 @@
+name: GenVoucher
+version: '${version}'
+main: com.dex.genvoucher.GenVoucherPlugin
+api-version: '1.21'
+author: Dex
+description: GenPvP vouchers - Hòm KOTH, Hòm Bang Hội Chiến, phiếu máy / totem ngẫu nhiên, phiếu bộ đồ
+depend: [GenCore]
+softdepend: [GenItems]
+
+commands:
+  genvoucher:
+    description: Quản trị voucher
+    usage: /genvoucher help
+    aliases: [gv]
+
+permissions:
+  genvoucher.admin:
+    description: /genvoucher give | preview | list | reload
+    default: op

@@ -1,0 +1,321 @@
+package com.dex.genvoucher;
+
+import com.dex.gencore.api.GenMenuApi;
+import com.dex.gencore.config.Cfg;
+import com.dex.gencore.config.Messages;
+import com.dex.gencore.util.Text;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+
+/**
+ * GenVoucher: items held in hand and right clicked for rewards (owner 22/11/2026): Hòm KOTH, Hòm Bang Hội Chiến,
+ * random generator / totem vouchers, set vouchers. Rewards are real GenCore / GenItems items; what does not fit in the
+ * inventory drops at the player's feet. Not usable in combat.
+ */
+public final class GenVoucherPlugin extends JavaPlugin {
+
+    /** Default voucher files, written when the vouchers folder is created. */
+    static final List<String> DEFAULTS = List.of("hom-koth", "hom-bang-hoi-chien", "may-thuong", "may-hiem",
+            "may-su-thi", "may-huyen-thoai", "totem-ngau-nhien", "bo-koth-dac-biet");
+
+    private NamespacedKey key;
+    private volatile Cfg cfg;
+    private volatile Cfg gui;
+    private volatile Messages messages;
+    private volatile Map<String, Voucher> vouchers = Map.of();
+    private final Map<String, Long> cooldowns = new HashMap<>();
+
+    @Override
+    public void onEnable() {
+        key = new NamespacedKey(this, "id");
+        reload();
+        getServer().getPluginManager().registerEvents(new VoucherListener(this), this);
+        PluginCommand c = getCommand("genvoucher");
+        if (c != null) {
+            Commands cmd = new Commands(this);
+            c.setExecutor(cmd);
+            c.setTabCompleter(cmd);
+        }
+        getLogger().info("GenVoucher " + getPluginMeta().getVersion() + " enabled: " + vouchers.size() + " voucher(s)");
+    }
+
+    public void reload() {
+        cfg = Cfg.load(this, "config.yml");
+        gui = Cfg.load(this, "gui.yml");
+        messages = new Messages(Cfg.load(this, "messages.yml"));
+        File dir = new File(getDataFolder(), "vouchers");
+        if (!dir.exists()) {
+            for (String id : DEFAULTS) saveResource("vouchers/" + id + ".yml", false);
+        }
+        Map<String, Voucher> out = new LinkedHashMap<>();
+        File[] files = dir.listFiles((d, n) -> n.toLowerCase(Locale.ROOT).endsWith(".yml"));
+        if (files != null) {
+            java.util.Arrays.sort(files);
+            for (File f : files) {
+                String id = f.getName().substring(0, f.getName().length() - 4).toLowerCase(Locale.ROOT);
+                Cfg c = Cfg.load(this, "vouchers/" + f.getName());
+                out.put(id, Voucher.read(id, c, getLogger()));
+            }
+        }
+        vouchers = out;
+    }
+
+    public Cfg cfg() {
+        return cfg;
+    }
+
+    public Cfg gui() {
+        return gui;
+    }
+
+    public Messages messages() {
+        return messages;
+    }
+
+    public Map<String, Voucher> vouchers() {
+        return vouchers;
+    }
+
+    public Voucher voucher(String id) {
+        return id == null ? null : vouchers.get(id.toLowerCase(Locale.ROOT));
+    }
+
+    // ------------------------------------------------------------------ items
+
+    /** The voucher item: name, the voucher's lore, the reward list and the click lines. */
+    public ItemStack item(Voucher v, int amount) {
+        ItemStack it = new ItemStack(material(v.material(), Material.PAPER), Math.max(1, Math.min(64, amount)));
+        ItemMeta meta = it.getItemMeta();
+        meta.displayName(Text.color(v.name()));
+        List<String> lore = new ArrayList<>(v.loreTop());
+        lore.addAll(rewardLore(v));
+        lore.addAll(gui.list("voucher.click-lines"));
+        meta.lore(Text.color(lore));
+        if (v.glint()) meta.setEnchantmentGlintOverride(true);
+        if (!v.itemModel().isEmpty()) {
+            NamespacedKey m = NamespacedKey.fromString(v.itemModel().toLowerCase(Locale.ROOT));
+            if (m != null) meta.setItemModel(m);
+        }
+        meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, v.id());
+        it.setItemMeta(meta);
+        return it;
+    }
+
+    /** "Có thể nhận:" + every reward name (LOOTBOX also says how many rewards it gives). */
+    private List<String> rewardLore(Voucher v) {
+        List<String> out = new ArrayList<>();
+        String head = switch (v.type()) {
+            case LOOTBOX -> Text.fill(gui.str("voucher.lootbox-head", "&7Mở ra &f%picks% &7phần thưởng trong:"),
+                    "picks", v.picks());
+            case RANDOM -> gui.str("voucher.random-head", "&7Nhận ngẫu nhiên 1 trong:");
+            case FIXED -> gui.str("voucher.fixed-head", "&7Nhận được:");
+        };
+        out.add("");
+        out.add(head);
+        int max = gui.integer("voucher.max-lines", 10);
+        int shown = 0;
+        for (Voucher.Reward r : v.rewards()) {
+            if (shown++ >= max) {
+                out.add(Text.fill(gui.str("voucher.more-line", "&7... và &f%count% &7món khác"),
+                        "count", v.rewards().size() - max));
+                break;
+            }
+            out.add(Text.fill(gui.str("voucher.reward-line", " &8- &f%amount%x %item%"), "amount", r.amountText(),
+                    "item", name(display(r, null))));
+        }
+        out.add("");
+        return out;
+    }
+
+    /** The voucher id of an item, {@code null} when it is not a voucher. */
+    public String idOf(ItemStack it) {
+        if (it == null || !it.hasItemMeta()) return null;
+        return it.getItemMeta().getPersistentDataContainer().get(key, PersistentDataType.STRING);
+    }
+
+    /** The item a reward gives ({@code owner} null = a menu copy). {@code null} for command rewards. */
+    ItemStack build(Voucher.Reward r, int amount, UUID owner) {
+        return switch (r.kind()) {
+            case "gear" -> {
+                ItemStack it = enchanted(new ItemStack(material(r.material(), Material.STONE)), r.enchants());
+                yield owner == null ? GenMenuApi.gearLook(it) : GenMenuApi.gear(it, "voucher", owner);
+            }
+            case "gear-template" -> {
+                String[] p = r.spec().split(":", 2);
+                ItemStack it = p.length == 2 ? GenMenuApi.gearTemplate(p[0].trim().toUpperCase(Locale.ROOT), p[1].trim()) : null;
+                if (it == null) yield null;
+                yield owner == null ? GenMenuApi.gearLook(it) : GenMenuApi.gear(it, "voucher", owner);
+            }
+            case "gencore" -> {
+                String[] p = r.spec().split("\\s+", 2);
+                yield GenMenuApi.item(p[0], p.length > 1 ? p[1] : null, amount);
+            }
+            case "voucher" -> {
+                Voucher inner = voucher(r.spec());
+                yield inner == null ? null : item(inner, amount);
+            }
+            case "item" -> {
+                ItemStack it = enchanted(new ItemStack(material(r.material(), Material.STONE), Math.min(64, amount)), r.enchants());
+                yield it;
+            }
+            default -> null;
+        };
+    }
+
+    /** What a reward looks like in menus and lore. */
+    ItemStack display(Voucher.Reward r, Integer amount) {
+        ItemStack it = r.kind().equals("command") ? null : build(r, amount == null ? r.minAmount() : amount, null);
+        if (it == null) {
+            it = new ItemStack(material(r.displayMaterial(), Material.PAPER));
+            ItemMeta meta = it.getItemMeta();
+            meta.displayName(Text.color(r.displayName().isEmpty() ? "&f" + r.id() : r.displayName()));
+            it.setItemMeta(meta);
+        }
+        return it;
+    }
+
+    private static ItemStack enchanted(ItemStack it, Map<String, Integer> enchants) {
+        for (Map.Entry<String, Integer> e : enchants.entrySet()) {
+            Enchantment en = Registry.ENCHANTMENT.get(NamespacedKey.minecraft(e.getKey()));
+            if (en != null) it.addUnsafeEnchantment(en, Math.max(1, e.getValue()));
+        }
+        return it;
+    }
+
+    static Material material(String name, Material fallback) {
+        Material m = name == null ? null : Material.matchMaterial(name.trim());
+        return m == null || !m.isItem() ? fallback : m;
+    }
+
+    /** Legacy (&) name of an item: its display name, else the vanilla name. */
+    static String name(ItemStack it) {
+        if (it == null) return "?";
+        ItemMeta meta = it.getItemMeta();
+        if (meta != null && meta.hasDisplayName()) {
+            return LegacyComponentSerializer.legacyAmpersand().serialize(meta.displayName());
+        }
+        String raw = it.getType().name().toLowerCase(Locale.ROOT).replace('_', ' ');
+        StringBuilder sb = new StringBuilder("&f");
+        for (String w : raw.split(" ")) {
+            if (w.isEmpty()) continue;
+            sb.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1)).append(' ');
+        }
+        return sb.toString().trim();
+    }
+
+    // ------------------------------------------------------------------ opening
+
+    /** Rewards picked for one opening. */
+    List<Voucher.Reward> roll(Voucher v) {
+        List<Voucher.Reward> pool = new ArrayList<>();
+        for (Voucher.Reward r : v.rewards()) if (r.weight() > 0 || v.type() == Voucher.Type.FIXED) pool.add(r);
+        if (v.type() == Voucher.Type.FIXED) return pool;
+        int n = v.type() == Voucher.Type.RANDOM ? 1 : v.picks();
+        List<Voucher.Reward> out = new ArrayList<>();
+        ThreadLocalRandom rnd = ThreadLocalRandom.current();
+        for (int i = 0; i < n && !pool.isEmpty(); i++) {
+            int total = 0;
+            for (Voucher.Reward r : pool) total += r.weight();
+            if (total <= 0) break;
+            int x = rnd.nextInt(total);
+            for (Voucher.Reward r : pool) {
+                x -= r.weight();
+                if (x < 0) {
+                    out.add(r);
+                    if (v.unique()) pool.remove(r);
+                    break;
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Right click: checks, takes one voucher from the hand, gives the rewards. */
+    public void open(Player p, Voucher v, org.bukkit.inventory.EquipmentSlot hand) {
+        if (v.combatBlock() && GenMenuApi.inCombat(p)) {
+            messages.send(p, "in-combat");
+            return;
+        }
+        String ck = p.getUniqueId() + ":" + v.id();
+        long now = System.currentTimeMillis();
+        Long until = cooldowns.get(ck);
+        if (until != null && until > now) {
+            messages.send(p, "cooldown", "seconds", (until - now + 999) / 1000);
+            return;
+        }
+        if (v.rewards().isEmpty()) {
+            messages.send(p, "empty");
+            return;
+        }
+        ItemStack held = p.getInventory().getItem(hand);
+        if (held == null || !v.id().equals(idOf(held))) return;
+        // the voucher goes first: no way to open it twice
+        held.setAmount(held.getAmount() - 1);
+        p.getInventory().setItem(hand, held.getAmount() <= 0 ? null : held);
+        if (v.cooldownSeconds() > 0) cooldowns.put(ck, now + v.cooldownSeconds() * 1000L);
+        cooldowns.values().removeIf(u -> u <= now);
+
+        List<Voucher.Reward> got = roll(v);
+        messages.send(p, "opened", "voucher", v.name());
+        boolean dropped = false;
+        for (Voucher.Reward r : got) {
+            int amount = r.minAmount() == r.maxAmount() ? r.minAmount()
+                    : ThreadLocalRandom.current().nextInt(r.minAmount(), r.maxAmount() + 1);
+            String itemName;
+            if (r.kind().equals("command")) {
+                for (String c : r.commands()) {
+                    if (c.isBlank()) continue;
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", p.getName(), "amount", amount));
+                }
+                itemName = name(display(r, amount));
+            } else {
+                ItemStack it = build(r, amount, p.getUniqueId());
+                if (it == null) {
+                    getLogger().warning("Voucher " + v.id() + ": reward " + r.id() + " gives nothing (wrong id?)");
+                    continue;
+                }
+                itemName = name(it);
+                // unstackable GenCore items come one at a time: hand out as many copies
+                int copies = it.getAmount() >= amount ? 1 : amount;
+                for (int i = 0; i < copies; i++) dropped |= give(p, it.clone());
+            }
+            messages.send(p, "reward-line", "amount", amount, "item", itemName);
+            if (r.rare()) messages.broadcast("rare-broadcast", "player", p.getName(), "item", itemName, "voucher", v.name());
+        }
+        if (dropped) messages.send(p, "inventory-full");
+        p.playSound(p.getLocation(), cfg.str("open-sound", "entity.player.levelup").toLowerCase(Locale.ROOT), 1f, 1.2f);
+    }
+
+    /** Into the inventory; what does not fit drops at the player's feet. True when something dropped. */
+    boolean give(Player p, ItemStack it) {
+        boolean dropped = false;
+        for (ItemStack left : p.getInventory().addItem(it).values()) {
+            Item e = p.getWorld().dropItem(p.getLocation(), left);
+            e.setPickupDelay(0);
+            e.setOwner(p.getUniqueId());
+            dropped = true;
+        }
+        return dropped;
+    }
+}

@@ -1,0 +1,17 @@
+# GenVoucher - messages.yml. Để '' = không gửi.
+prefix: '&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8) '
+no-prefix: [reward-line]
+
+# %voucher% tên voucher
+opened: '&#7CFC9A✔ Bạn đã mở %voucher%&#7CFC9A, nhận được:'
+# %amount% %item%
+reward-line: ' &8- &fx%amount% %item%'
+received: '&#7CFC9A✔ Bạn nhận được %voucher%'
+inventory-full: '&#FFD166(!) Túi đồ đầy, phần thưởng đã rơi ra đất'
+in-combat: '&#FF6B6B✘ Không thể sử dụng vật phẩm này khi đang ở trạng thái giao tranh.'
+cooldown: '&#FF6B6B✘ Vật phẩm đang hồi. Thử lại sau &f%seconds% giây'
+empty: '&#FF6B6B✘ Voucher này chưa có phần thưởng'
+unknown: '&#FF6B6B✘ Voucher này không còn tồn tại'
+no-permission: '&#FF6B6B✘ Bạn không có quyền dùng lệnh này'
+# Báo toàn server khi ra món hiếm (rare: true). %player% %item% %voucher%
+rare-broadcast: '&#FFD166(!) &f%player% &7vừa mở được %item% &7từ %voucher%&7!'

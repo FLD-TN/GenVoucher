@@ -1,0 +1,40 @@
+# Voucher Phiếu Máy Ngẫu Nhiên (Thường). type: LOOTBOX (mở ra picks phần thưởng theo weight, unique-picks: false = có thể trùng),
+#   RANDOM (1 phần thưởng theo weight), FIXED (mọi phần thưởng).
+# Phần thưởng: gear (material + enchants, kiểu hiển thị GenItems), gear-template ('ARMOR:id' của GenItems),
+#   gencore ('gen <id>', 'totem <id>', 'tactical <id>', 'bomb <id>', 'block <id>'...), voucher (<id> voucher khác),
+#   command (lệnh console, %player% %amount%, kèm display để hiện trong menu), item (item vanilla).
+# weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
+# combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
+type: RANDOM
+material: PAPER
+name: '&fPhiếu Máy Ngẫu Nhiên (Thường)'
+glint: true
+combat-block: true
+rewards:
+  coal:
+    weight: 1
+    gencore: 'gen coal'
+  iron:
+    weight: 1
+    gencore: 'gen iron'
+  iron-block:
+    weight: 1
+    gencore: 'gen iron_block'
+  gold:
+    weight: 1
+    gencore: 'gen gold'
+  gold-block:
+    weight: 1
+    gencore: 'gen gold_block'
+  copper:
+    weight: 1
+    gencore: 'gen copper'
+  copper-block:
+    weight: 1
+    gencore: 'gen copper_block'
+  redstone:
+    weight: 1
+    gencore: 'gen redstone'
+  redstone-block:
+    weight: 1
+    gencore: 'gen redstone_block'

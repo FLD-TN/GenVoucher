@@ -1,0 +1,173 @@
+# Voucher Hòm KOTH (quà người thắng KOTH, theo KothLootBox của Pika). type: LOOTBOX (mở ra picks phần thưởng theo weight, unique-picks: false = có thể trùng),
+#   RANDOM (1 phần thưởng theo weight), FIXED (mọi phần thưởng).
+# Phần thưởng: gear (material + enchants, kiểu hiển thị GenItems), gear-template ('ARMOR:id' của GenItems),
+#   gencore ('gen <id>', 'totem <id>', 'tactical <id>', 'bomb <id>', 'block <id>'...), voucher (<id> voucher khác),
+#   command (lệnh console, %player% %amount%, kèm display để hiện trong menu), item (item vanilla).
+# weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
+# combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
+type: LOOTBOX
+picks: 5
+unique-picks: false
+material: CHEST
+name: '&#FFD166Hòm KOTH'
+glint: true
+lore-top:
+  - '&7Phần thưởng cho người thắng KOTH'
+combat-block: true
+rewards:
+  iron-sword:
+    weight: 90
+    gear:
+      material: IRON_SWORD
+      enchants:
+        sharpness: 4
+        unbreaking: 4
+  iron-axe:
+    weight: 60
+    gear:
+      material: IRON_AXE
+      enchants:
+        sharpness: 4
+        unbreaking: 4
+  iron-pickaxe:
+    weight: 60
+    gear:
+      material: IRON_PICKAXE
+      enchants:
+        efficiency: 4
+        unbreaking: 4
+  diamond-helmet:
+    weight: 40
+    gear:
+      material: DIAMOND_HELMET
+      enchants:
+        protection: 5
+        unbreaking: 4
+  diamond-chestplate:
+    weight: 40
+    gear:
+      material: DIAMOND_CHESTPLATE
+      enchants:
+        protection: 5
+        unbreaking: 4
+  diamond-leggings:
+    weight: 40
+    gear:
+      material: DIAMOND_LEGGINGS
+      enchants:
+        protection: 5
+        unbreaking: 4
+  diamond-boots:
+    weight: 40
+    gear:
+      material: DIAMOND_BOOTS
+      enchants:
+        protection: 5
+        unbreaking: 4
+  diamond-sword:
+    weight: 35
+    gear:
+      material: DIAMOND_SWORD
+      enchants:
+        sharpness: 5
+        unbreaking: 4
+  diamond-axe:
+    weight: 25
+    gear:
+      material: DIAMOND_AXE
+      enchants:
+        sharpness: 5
+        unbreaking: 4
+  diamond-pickaxe:
+    weight: 25
+    gear:
+      material: DIAMOND_PICKAXE
+      enchants:
+        efficiency: 5
+        unbreaking: 4
+  netherite-helmet:
+    weight: 8
+    gear:
+      material: NETHERITE_HELMET
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-chestplate:
+    weight: 8
+    gear:
+      material: NETHERITE_CHESTPLATE
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-leggings:
+    weight: 8
+    gear:
+      material: NETHERITE_LEGGINGS
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-boots:
+    weight: 8
+    gear:
+      material: NETHERITE_BOOTS
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-sword:
+    weight: 6
+    rare: true
+    gear:
+      material: NETHERITE_SWORD
+      enchants:
+        sharpness: 6
+        fire_aspect: 3
+        unbreaking: 4
+  netherite-axe:
+    weight: 5
+    rare: true
+    gear:
+      material: NETHERITE_AXE
+      enchants:
+        sharpness: 6
+        unbreaking: 4
+  netherite-pickaxe:
+    weight: 5
+    gear:
+      material: NETHERITE_PICKAXE
+      enchants:
+        efficiency: 6
+        unbreaking: 4
+  rune:
+    weight: 35
+    gencore: 'tactical instant-enchantment-rune'
+  random-totem:
+    weight: 80
+    voucher: 'totem-ngau-nhien'
+  gen-common:
+    weight: 80
+    voucher: 'may-thuong'
+  gen-rare:
+    weight: 30
+    voucher: 'may-hiem'
+  gen-epic:
+    weight: 8
+    voucher: 'may-su-thi'
+  gen-legendary:
+    weight: 2
+    rare: true
+    voucher: 'may-huyen-thoai'
+  koth-set:
+    weight: 3
+    rare: true
+    voucher: 'bo-koth-dac-biet'
+  # Chìa khoá crate (ExcellentCrates): sửa id chìa trong lệnh cho đúng server
+  vote-key:
+    weight: 100
+    amount: 1-2
+    command: 'crate key give %player% vote %amount%'
+    display: { material: TRIPWIRE_HOOK, name: '&bVoting Crate Key' }
+  eternal-key:
+    weight: 2
+    rare: true
+    command: 'crate key give %player% eternal %amount%'
+    display: { material: TRIPWIRE_HOOK, name: '&6Eternal Crate Key' }

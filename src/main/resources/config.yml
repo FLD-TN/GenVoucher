@@ -1,0 +1,5 @@
+# GenVoucher - config.yml. Voucher nằm trong thư mục vouchers/ (mỗi file 1 voucher, tên file = id).
+# /genvoucher reload để nạp lại. Phần thưởng không vừa túi đồ sẽ rơi ra đất ngay chỗ người chơi đứng.
+
+# Âm thanh khi mở voucher (tên âm thanh Minecraft, '' = không)
+open-sound: 'entity.player.levelup'

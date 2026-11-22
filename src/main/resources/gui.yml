@@ -1,0 +1,45 @@
+# GenVoucher - gui.yml: lore voucher và menu xem phần thưởng.
+voucher:
+  # %picks% số phần thưởng mỗi lần mở
+  lootbox-head: '&7Mở ra &f%picks% &7phần thưởng trong:'
+  random-head: '&7Nhận ngẫu nhiên 1 trong:'
+  fixed-head: '&7Nhận được:'
+  # %amount% %item%
+  reward-line: ' &8- &fx%amount% %item%'
+  # Lore ghi tối đa bấy nhiêu món, còn lại: more-line (%count%)
+  max-lines: 10
+  more-line: ' &7... và &f%count% &7món khác'
+  click-lines:
+    - '&8[&#7CFC9AChuột phải để mở&8]'
+    - '&8[&#7FDBFFShift + chuột phải để xem phần thưởng&8]'
+
+# Menu xem phần thưởng (/genvoucher preview hoặc shift + chuột phải). O phần thưởng, < > trang, B đóng, # viền
+preview:
+  title: '%name% &8(%page%/%pages%)'
+  layout:
+    - '#########'
+    - '#OOOOOOO#'
+    - '#OOOOOOO#'
+    - '#OOOOOOO#'
+    - '#OOOOOOO#'
+    - '###<B>###'
+  filler: GRAY_STAINED_GLASS_PANE
+  # %chance%
+  chance: '&7Tỉ lệ: &f%chance%%'
+  chance-lootbox: '&7Tỉ lệ mỗi lượt: &f%chance%%'
+  amount: '&7Số lượng: &fx%amount%'
+  previous:
+    material: ARROW
+    name: '&#7FDBFFTrang trước'
+    lore:
+      - '&8[&#7CFC9AChuột trái để xem trang trước&8]'
+  next:
+    material: ARROW
+    name: '&#7FDBFFTrang sau'
+    lore:
+      - '&8[&#7CFC9AChuột trái để xem trang sau&8]'
+  close:
+    material: BARRIER
+    name: '&#FF6B6BĐóng'
+    lore:
+      - '&8[&#7CFC9AChuột trái để đóng&8]'
