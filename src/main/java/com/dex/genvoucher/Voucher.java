@@ -13,8 +13,8 @@ import java.util.logging.Logger;
  * RANDOM (one reward by weight) or FIXED (every reward).
  */
 public record Voucher(String id, Type type, int picks, boolean unique, String material, String itemModel, String name,
-                      List<String> loreTop, boolean glint, boolean combatBlock, int cooldownSeconds,
-                      List<Reward> rewards) {
+                      List<String> loreTop, List<String> loreBottom, boolean glint, boolean combatBlock,
+                      int cooldownSeconds, List<Reward> rewards) {
 
     public enum Type { LOOTBOX, RANDOM, FIXED }
 
@@ -41,7 +41,7 @@ public record Voucher(String id, Type type, int picks, boolean unique, String ma
         }
         return new Voucher(id, type, Math.max(1, c.integer("picks", 5)), c.bool("unique-picks", false),
                 c.str("material", "PAPER"), c.str("item-model", "").trim(), c.str("name", id), c.list("lore-top"),
-                c.bool("glint", false), c.bool("combat-block", true), Math.max(0, c.integer("cooldown-seconds", 0)),
+                c.list("lore-bottom"), c.bool("glint", false), c.bool("combat-block", true), Math.max(0, c.integer("cooldown-seconds", 0)),
                 List.copyOf(rewards));
     }
 

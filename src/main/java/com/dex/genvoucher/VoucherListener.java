@@ -11,8 +11,8 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Left click = open, right click = see the rewards (owner 22/11/2026: in every GenPvP menu / item, left click opens,
- * right click previews). A voucher is never placed as a block and never breaks one.
+ * Right click = open (owner 22/11/2026: an item is used with right click; the rewards are previewed from the menus,
+ * /genvoucher preview). A voucher is never placed as a block and never breaks one.
  */
 public final class VoucherListener implements Listener {
 
@@ -24,9 +24,7 @@ public final class VoucherListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onUse(PlayerInteractEvent event) {
-        boolean left = event.getAction() == Action.LEFT_CLICK_AIR || event.getAction() == Action.LEFT_CLICK_BLOCK;
-        boolean right = event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK;
-        if (!left && !right) return;
+        if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         EquipmentSlot hand = event.getHand();
         if (hand == null) return;
         ItemStack it = event.getItem();
@@ -39,10 +37,6 @@ public final class VoucherListener implements Listener {
         Voucher v = plugin.voucher(id);
         if (v == null) {
             plugin.messages().send(p, "unknown");
-            return;
-        }
-        if (right) {
-            new PreviewMenu(plugin, p, v, 0).open();
             return;
         }
         plugin.open(p, v, hand);

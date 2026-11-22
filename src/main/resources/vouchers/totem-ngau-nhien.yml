@@ -6,7 +6,7 @@
 # weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
 # combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
 type: RANDOM
-material: TOTEM_OF_UNDYING
+material: ENDER_CHEST
 name: '&#FFD166Phiếu Totem Ngẫu Nhiên'
 glint: true
 combat-block: true

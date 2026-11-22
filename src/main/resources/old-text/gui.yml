@@ -1,0 +1,8 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+voucher:
+  click-lines:
+  - '&8[&#7CFC9AChuột phải để mở&8]'
+  - '&8[&#7FDBFFShift + chuột phải để xem phần thưởng&8]'
+  click-lines~2:
+  - '&8[&#7CFC9AChuột trái để mở&8]'
+  - '&8[&#7FDBFFChuột phải để xem phần thưởng&8]'

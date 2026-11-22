@@ -145,6 +145,11 @@ public final class GenVoucherPlugin extends JavaPlugin {
                     "item", name(display(r, null))));
         }
         out.add("");
+        // lore-bottom: after the reward list (set boosts of a set voucher...)
+        if (!v.loreBottom().isEmpty()) {
+            out.addAll(v.loreBottom());
+            out.add("");
+        }
         return out;
     }
 

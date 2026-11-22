@@ -10,10 +10,9 @@ voucher:
   max-lines: 10
   more-line: ' &7... và &f%count% &7món khác'
   click-lines:
-    - '&8[&#7CFC9AChuột trái để mở&8]'
-    - '&8[&#7FDBFFChuột phải để xem phần thưởng&8]'
+    - '&8[&#7CFC9AChuột phải để mở&8]'
 
-# Menu xem phần thưởng (/genvoucher preview hoặc chuột phải). O phần thưởng, < > trang, B đóng, # viền
+# Menu xem phần thưởng (/genvoucher preview, menu Sự kiện chuột phải). O phần thưởng, < > trang, B đóng, # viền
 preview:
   title: '%name% &8(%page%/%pages%)'
   layout:

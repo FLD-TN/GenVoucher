@@ -7,10 +7,15 @@
 # combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
 type: FIXED
 material: NETHERITE_CHESTPLATE
-name: '&#7CFC9APhiếu Bộ KOTH Đặc Biệt'
+name: '&c&lKing Of The Hills Bundle'
 glint: true
 lore-top:
-  - '&7Bộ giáp có hiệu ứng bộ (set boost)'
+  - '&7Bộ trang bị đặc biệt'
+# Sau danh sách quà: hiệu ứng của bộ (GenItems sets.yml koth-special)
+lore-bottom:
+  - '&cKhi trang bị đủ bộ:'
+  - '&7[2] Gây thêm &c+5% &7sát thương lên kẻ địch'
+  - '&7[4] Gây thêm &c+5% &7sát thương lên kẻ địch cầm kiếm'
 combat-block: true
 rewards:
   helmet:
