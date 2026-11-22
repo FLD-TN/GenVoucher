@@ -1,4 +1,4 @@
-# Voucher Phiếu Totem Ngẫu Nhiên. type: LOOTBOX (mở ra picks phần thưởng theo weight, unique-picks: false = có thể trùng),
+# Voucher Hòm Totem. type: LOOTBOX (mở ra picks phần thưởng theo weight, unique-picks: false = có thể trùng),
 #   RANDOM (1 phần thưởng theo weight), FIXED (mọi phần thưởng).
 # Phần thưởng: gear (material + enchants, kiểu hiển thị GenItems), gear-template ('ARMOR:id' của GenItems),
 #   gencore ('gen <id>', 'totem <id>', 'tactical <id>', 'bomb <id>', 'block <id>'...), voucher (<id> voucher khác),
@@ -6,8 +6,8 @@
 # weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
 # combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
 type: RANDOM
-material: ENDER_CHEST
-name: '&#FFD166Phiếu Totem Ngẫu Nhiên'
+material: CHEST
+name: '&#FFD166Hòm Totem'
 glint: true
 combat-block: true
 rewards:
