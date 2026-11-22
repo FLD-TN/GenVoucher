@@ -2,3 +2,8 @@
 name: '&#7CFC9APhiếu Bộ KOTH Đặc Biệt'
 lore-top:
 - '&7Bộ giáp có hiệu ứng bộ (set boost)'
+material: NETHERITE_CHESTPLATE
+lore-bottom:
+- '&cKhi trang bị đủ bộ:'
+- '&7[2] Gây thêm &c+5% &7sát thương lên kẻ địch'
+- '&7[4] Gây thêm &c+5% &7sát thương lên kẻ địch cầm kiếm'

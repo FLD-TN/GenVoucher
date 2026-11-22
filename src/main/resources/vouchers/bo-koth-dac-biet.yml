@@ -6,7 +6,7 @@
 # weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
 # combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
 type: FIXED
-material: NETHERITE_CHESTPLATE
+material: CHEST
 name: '&c&lKing Of The Hills Bundle'
 glint: true
 lore-top:
@@ -14,8 +14,10 @@ lore-top:
 # Sau danh sách quà: hiệu ứng của bộ (GenItems sets.yml koth-special)
 lore-bottom:
   - '&cKhi trang bị đủ bộ:'
-  - '&7[2] Gây thêm &c+5% &7sát thương lên kẻ địch'
-  - '&7[4] Gây thêm &c+5% &7sát thương lên kẻ địch cầm kiếm'
+  - '&7[2] Gây thêm &c+5% &7sát thương'
+  - '&7lên kẻ địch'
+  - '&7[4] Gây thêm &c+5% &7sát thương'
+  - '&7lên kẻ địch &7&ncầm kiếm'
 combat-block: true
 rewards:
   helmet:
