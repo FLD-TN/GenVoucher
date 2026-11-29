@@ -3,11 +3,11 @@
 # Phát: /gv give <người> phieu-kit-zeus [số]. Đồ trong kit sửa ở GenKits kits.yml (kits.zeus), phiếu tự theo.
 type: FIXED
 material: PAINTING
-name: '&#FFF27A&lPhiếu Kit Zeus'
+name: '&fPhiếu Kit &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls'
 glint: false
 lore-top:
   - '&7Nhận ngay toàn bộ đồ của'
-  - '&7kit &#FFF27AZeus&7.'
+  - '&7kit &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls&7.'
 combat-block: true
 rewards:
   kit:
