@@ -1,7 +1,7 @@
 # Rương Warlord (owner 29/11/2026, như quà Eternal Crate của Pika). Phát: /gv give <người> warlord-weapon [số]
 type: FIXED
 material: CHEST
-name: '&#EFAB50&lW&#F0A355&la&#F19B59&lr&#F2945E&ll&#F38C63&lo&#F48467&lr&#F57C6C&ld &#FF6B3D&lWeapon &f&lBundle'
+name: '&#EFAB50&lᴡ&#EFA852&lᴀ&#F0A653&lʀ&#F0A355&lʟ&#F0A156&lᴏ&#F19E58&lʀ&#F19B59&lᴅ &#F1995B&lᴡ&#F2965C&lᴇ&#F2945E&lᴀ&#F29160&lᴘ&#F38E61&lᴏ&#F38C63&lɴ &#F38964&lʙ&#F48666&lᴜ&#F48467&lɴ&#F48169&lᴅ&#F57F6A&lʟ&#F57C6C&lᴇ'
 glint: true
 lore-top:
   - '&7Trọn bộ vũ khí Netherite'

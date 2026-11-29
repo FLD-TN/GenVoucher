@@ -6,6 +6,30 @@ voucher:
   fixed-head: '&7Nhận được:'
   # %amount% %item%
   reward-line: ' &8- &fx%amount% %item%'
+  # Đồ phù phép (gear) trong gói: dòng enchant dưới từng món, màu theo GenEnchant, tên ngắn ở enchant-short
+  enchants-per-line: 3
+  enchant-separator: '&8, '
+  enchant-line: '    &8(%enchants%&8)'
+  enchant-line-open: '    &8(%enchants%&8,'
+  enchant-line-mid: '     %enchants%&8,'
+  enchant-line-more: '     %enchants%&8)'
+  enchant-short:
+    sharpness: 'Sharp'
+    unbreaking: 'Unb'
+    fire_aspect: 'FA'
+    knockback: 'KB'
+    protection: 'Prot'
+    thorns: 'Thorns'
+    power: 'Power'
+    punch: 'Punch'
+    flame: 'Flame'
+    infinity: 'Infinity'
+    quick_charge: 'Quick Charge'
+    multishot: 'Multishot'
+    piercing: 'Piercing'
+    lunge: 'Lunge'
+    efficiency: 'Eff'
+    feather_falling: 'FF'
   # Lore ghi tối đa bấy nhiêu món, còn lại: more-line (%count%)
   max-lines: 10
   more-line: ' &7... và &f%count% &7món khác'

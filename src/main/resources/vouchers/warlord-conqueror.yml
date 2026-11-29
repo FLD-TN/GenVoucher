@@ -1,18 +1,18 @@
 # Rương Warlord (owner 29/11/2026, như quà Eternal Crate của Pika). Phát: /gv give <người> warlord-conqueror [số]
 type: FIXED
 material: CHEST
-name: '&#EFAB50&lW&#F0A355&la&#F19B59&lr&#F2945E&ll&#F38C63&lo&#F48467&lr&#F57C6C&ld &#FF5A1F&lConqueror &f&lSet'
+name: '&#FFB347&lᴡ&#FEAB45&lᴀ&#FCA342&lʀ&#FB9C40&lʟ&#FA943D&lᴏ&#F98C3B&lʀ&#F78439&lᴅ &#F67C36&lᴄ&#F57434&lᴏ&#F46C32&lɴ&#F2652F&lǫ&#F15D2D&lᴜ&#F0552A&lᴇ&#EE4D28&lʀ&#ED4526&lᴏ&#EC3E23&lʀ &#EB3621&ls&#E92E1E&lᴇ&#E8261C&lᴛ'
 glint: true
 lore-top:
   - '&7Bộ giáp đặc biệt'
   - ''
-  - '&fProtection 5'
-  - '&fUnbreaking 5'
+  - '&#4F86E8Protection 5'
+  - '&#9C86E0Unbreaking 5'
 lore-bottom:
-  - '&#FF5A1FKhi trang bị đủ bộ:'
-  - '&#FF5A1F[2] Gây thêm &c+10% &#FF5A1Fsát thương'
-  - '&#FF5A1F[4] Nhận ít hơn &c5% &#FF5A1Fsát thương'
-  - '&#FF5A1F[4] Kháng mọi hiệu ứng xấu'
+  - '&#F46C32Khi trang bị đủ bộ:'
+  - '&#F46C32[2] Gây thêm &c+10% &#F46C32sát thương'
+  - '&#F46C32[4] Nhận ít hơn &c5% &#F46C32sát thương'
+  - '&#F46C32[4] Kháng mọi hiệu ứng xấu'
 combat-block: true
 rewards:
   helmet:

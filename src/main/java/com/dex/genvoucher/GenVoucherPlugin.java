@@ -187,12 +187,43 @@ public final class GenVoucherPlugin extends JavaPlugin {
             }
             out.add(Text.fill(gui.str("voucher.reward-line", " &8- &f%amount%x %item%"), "amount", r.amountText(),
                     "item", name(display(r, null))));
+            // owner 29/11/2026 (Pika bundles): the enchants of each gear item under it, server enchant colours
+            if (r.kind().equals("gear") && !r.enchants().isEmpty()) out.addAll(enchantLines(r.enchants()));
         }
         out.add("");
         // lore-bottom: after the reward list (set boosts of a set voucher...)
         if (!v.loreBottom().isEmpty()) {
             out.addAll(v.loreBottom());
             out.add("");
+        }
+        return out;
+    }
+
+    /**
+     * "(Sharp 5, Unb 5, FA 3)" in the colours of GenEnchant, short names of gui.yml voucher.enchant-short, at most
+     * voucher.enchants-per-line per line (short lore lines).
+     */
+    private List<String> enchantLines(Map<String, Integer> enchants) {
+        var rules = GenMenuApi.enchantRules();
+        List<String> parts = new ArrayList<>();
+        for (Map.Entry<String, Integer> e : enchants.entrySet()) {
+            String key = e.getKey();
+            String full = rules == null ? null : rules.displayName(key);
+            String color = "&f";
+            if (full != null) {
+                var m = java.util.regex.Pattern.compile("^((?:&#[0-9A-Fa-f]{6}|&[0-9a-fk-orA-FK-OR])+)").matcher(full);
+                if (m.find()) color = m.group(1);
+            }
+            String shortName = gui.str("voucher.enchant-short." + key, full == null ? key : Text.plain(full));
+            parts.add(color + shortName + (e.getValue() > 1 ? " " + e.getValue() : ""));
+        }
+        int per = Math.max(1, gui.integer("voucher.enchants-per-line", 3));
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i < parts.size(); i += per) {
+            String joined = String.join(gui.str("voucher.enchant-separator", "&8, "), parts.subList(i, Math.min(parts.size(), i + per)));
+            String fmt = i == 0 ? gui.str("voucher.enchant-line", "    &8(%enchants%&8)") : gui.str("voucher.enchant-line-more", "     %enchants%&8)");
+            if (i + per < parts.size()) fmt = i == 0 ? gui.str("voucher.enchant-line-open", "    &8(%enchants%&8,") : gui.str("voucher.enchant-line-mid", "     %enchants%&8,");
+            out.add(Text.fill(fmt, "enchants", joined));
         }
         return out;
     }
