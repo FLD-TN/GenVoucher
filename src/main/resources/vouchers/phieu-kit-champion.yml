@@ -3,7 +3,7 @@
 # Phát: /gv give <người> phieu-kit-champion [số]. Đồ trong kit sửa ở GenKits kits.yml (kits.champion), phiếu tự theo.
 type: FIXED
 material: PAINTING
-name: '&fPhiếu Kit &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ'
+name: '&x&d&2&f&d&8&c&lP&x&d&2&f&c&8&8&lh&x&d&2&f&b&8&3&li&x&d&2&f&a&7&f&lế&x&d&3&f&9&7&b&lu &x&d&3&f&8&7&7&lK&x&d&3&f&7&7&2&li&x&d&3&f&6&6&e&lt &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ'
 glint: false
 lore-top:
   - '&7Nhận ngay toàn bộ đồ của'
