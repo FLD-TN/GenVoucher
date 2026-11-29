@@ -6,6 +6,8 @@ glint: true
 lore-top:
   - '&7Giáp trận của Warlord,'
   - '&7bền chắc cho mọi cuộc chiến.'
+contents-head: '&#EA6A4B&lGồm có'
+reward-line: ' &#EA6A4B• &f%item%'
 combat-block: true
 rewards:
   helmet:

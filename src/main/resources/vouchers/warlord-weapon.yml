@@ -6,6 +6,8 @@ glint: true
 lore-top:
   - '&7Kho vũ khí của Warlord,'
   - '&7phù phép sẵn, cầm là đánh.'
+contents-head: '&#F2945E&lGồm có'
+reward-line: ' &#F2945E• &f%item%'
 combat-block: true
 rewards:
   sword:

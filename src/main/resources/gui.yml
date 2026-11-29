@@ -6,12 +6,16 @@ voucher:
   fixed-head: '&7Nhận được:'
   # %amount% %item%
   reward-line: ' &8- &fx%amount% %item%'
-  # Đồ phù phép (gear) trong gói: tên enchant đầy đủ dưới từng món, màu theo GenEnchant, enchants-per-line mỗi dòng.
-  # Đổi tên hiện của 1 enchant: enchant-names: { sharpness: 'Sắc bén' }
+  # Đồ phù phép (gear) trong gói: tên enchant đầy đủ trong ngoặc dưới từng món (màu theo GenEnchant),
+  # enchants-per-line mỗi dòng. Đổi tên hiện của 1 enchant: enchant-names: { sharpness: 'Sắc bén' }
   enchants-per-line: 2
-  enchant-separator: '&7, '
-  enchant-line: '    %enchants%'
+  enchant-separator: '&8, '
+  enchant-indent: '    '
+  enchant-open: '&8('
+  enchant-close: '&8)'
   enchant-names: {}
+  # Phiếu tự đặt tiêu đề / dòng quà riêng trong file phiếu: contents-head, reward-line; show-rewards: false = chỉ
+  # hiện lore-top / lore-bottom (phiếu bộ giáp)
   # Lore ghi tối đa bấy nhiêu món, còn lại: more-line (%count%)
   max-lines: 10
   more-line: ' &7... và &f%count% &7món khác'

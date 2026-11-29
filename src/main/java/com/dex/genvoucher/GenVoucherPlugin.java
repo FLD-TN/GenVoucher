@@ -160,12 +160,22 @@ public final class GenVoucherPlugin extends JavaPlugin {
     /** "Có thể nhận:" + every reward name (LOOTBOX also says how many rewards it gives). */
     private List<String> rewardLore(Voucher v) {
         List<String> out = new ArrayList<>();
+        if (!v.showRewards()) {
+            out.add("");
+            if (!v.loreBottom().isEmpty()) {
+                out.addAll(v.loreBottom());
+                out.add("");
+            }
+            return out;
+        }
+        String line = v.rewardLine() != null ? v.rewardLine() : gui.str("voucher.reward-line", " &8- &f%amount%x %item%");
         String head = switch (v.type()) {
             case LOOTBOX -> Text.fill(gui.str("voucher.lootbox-head", "&7Mở ra &f%picks% &7phần thưởng trong:"),
                     "picks", v.picks());
             case RANDOM -> gui.str("voucher.random-head", "&7Nhận ngẫu nhiên 1 trong:");
             case FIXED -> gui.str("voucher.fixed-head", "&7Nhận được:");
         };
+        if (v.contentsHead() != null) head = v.contentsHead();
         out.add("");
         out.add(head);
         int max = gui.integer("voucher.max-lines", 10);
@@ -180,13 +190,11 @@ public final class GenVoucherPlugin extends JavaPlugin {
             List<ItemStack> kitItems = kitItems(r);
             if (kitItems != null) {
                 for (ItemStack k : kitItems) {
-                    out.add(Text.fill(gui.str("voucher.reward-line", " &8- &f%amount%x %item%"), "amount", k.getAmount(),
-                            "item", name(k)));
+                    out.add(Text.fill(line, "amount", k.getAmount(), "item", name(k)));
                 }
                 continue;
             }
-            out.add(Text.fill(gui.str("voucher.reward-line", " &8- &f%amount%x %item%"), "amount", r.amountText(),
-                    "item", name(display(r, null))));
+            out.add(Text.fill(line, "amount", r.amountText(), "item", name(display(r, null))));
             // owner 29/11/2026 (Pika bundles): the enchants of each gear item under it, server enchant colours
             if (r.kind().equals("gear") && !r.enchants().isEmpty()) out.addAll(enchantLines(r.enchants()));
         }
@@ -215,11 +223,17 @@ public final class GenVoucherPlugin extends JavaPlugin {
             String shown = gui.str("voucher.enchant-names." + key, full == null ? key : Text.plain(full));
             parts.add(color + shown + (e.getValue() > 1 ? " " + e.getValue() : ""));
         }
+        // Pika: "(Sharpness 5, Unbreaking 5, ...)" under the item, wrapped every enchants-per-line names
         int per = Math.max(1, gui.integer("voucher.enchants-per-line", 2));
+        String sep = gui.str("voucher.enchant-separator", "&8, ");
         List<String> out = new ArrayList<>();
         for (int i = 0; i < parts.size(); i += per) {
-            String joined = String.join(gui.str("voucher.enchant-separator", "&7, "), parts.subList(i, Math.min(parts.size(), i + per)));
-            out.add(Text.fill(gui.str("voucher.enchant-line", "    %enchants%"), "enchants", joined));
+            boolean first = i == 0;
+            boolean last = i + per >= parts.size();
+            String joined = String.join(sep, parts.subList(i, Math.min(parts.size(), i + per)));
+            String text = (first ? gui.str("voucher.enchant-open", "&8(") : " ") + joined
+                    + (last ? gui.str("voucher.enchant-close", "&8)") : sep.trim());
+            out.add(gui.str("voucher.enchant-indent", "    ") + text);
         }
         return out;
     }

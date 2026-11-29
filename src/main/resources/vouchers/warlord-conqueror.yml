@@ -4,15 +4,16 @@ material: CHEST
 name: '&#FFB347&lᴡ&#FEAB45&lᴀ&#FCA342&lʀ&#FB9C40&lʟ&#FA943D&lᴏ&#F98C3B&lʀ&#F78439&lᴅ &#F67C36&lᴄ&#F57434&lᴏ&#F46C32&lɴ&#F2652F&lǫ&#F15D2D&lᴜ&#F0552A&lᴇ&#EE4D28&lʀ&#ED4526&lᴏ&#EC3E23&lʀ &#EB3621&ls&#E92E1E&lᴇ&#E8261C&lᴛ'
 glint: true
 lore-top:
-  - '&7Bộ giáp đặc biệt'
+  - '&7Phiếu bộ giáp đặc biệt'
   - ''
   - '&#4F86E8Protection 5'
   - '&#9C86E0Unbreaking 5'
 lore-bottom:
-  - '&#F46C32Khi trang bị đủ bộ:'
-  - '&#F46C32[2] Gây thêm &c+10% &#F46C32sát thương'
-  - '&#F46C32[4] Nhận ít hơn &c5% &#F46C32sát thương'
-  - '&#F46C32[4] Kháng mọi hiệu ứng xấu'
+  - '&#F46C32&lHiệu ứng bộ:'
+  - '&#F46C32• &f[2] &7Gây thêm &c+10% &7sát thương'
+  - '&#F46C32• &f[4] &7Nhận ít hơn &c5% &7sát thương'
+  - '&#F46C32• &f[4] &7Kháng mọi hiệu ứng xấu'
+show-rewards: false
 combat-block: true
 rewards:
   helmet:
