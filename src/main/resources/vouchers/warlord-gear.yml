@@ -4,27 +4,27 @@ material: CHEST
 name: '&#FF9A5C&lᴡ&#FC945A&lᴀ&#FA8E58&lʀ&#F78856&lʟ&#F58254&lᴏ&#F27C51&lʀ&#F0764F&lᴅ &#ED704D&lɢ&#EA6A4B&lᴇ&#E86449&lᴀ&#E55E47&lʀ &#E35845&lʙ&#E05242&lᴜ&#DE4C40&lɴ&#DB463E&lᴅ&#D9403C&lʟ&#D63A3A&lᴇ'
 glint: true
 lore-top:
-  - '&7Bộ giáp Netherite tốt nhất,'
-  - '&7rèn để dùng thật lâu.'
+  - '&7Giáp trận của Warlord,'
+  - '&7bền chắc cho mọi cuộc chiến.'
 combat-block: true
 rewards:
   helmet:
     weight: 1
     gear:
       material: NETHERITE_HELMET
-      enchants: {protection: 6, unbreaking: 6, thorns: 6}
+      enchants: {protection: 5, unbreaking: 5, thorns: 3}
   chestplate:
     weight: 1
     gear:
       material: NETHERITE_CHESTPLATE
-      enchants: {protection: 6, unbreaking: 6, thorns: 6}
+      enchants: {protection: 5, unbreaking: 5, thorns: 3}
   leggings:
     weight: 1
     gear:
       material: NETHERITE_LEGGINGS
-      enchants: {protection: 6, unbreaking: 6, thorns: 6}
+      enchants: {protection: 5, unbreaking: 5, thorns: 3}
   boots:
     weight: 1
     gear:
       material: NETHERITE_BOOTS
-      enchants: {protection: 6, unbreaking: 6, thorns: 6}
+      enchants: {protection: 5, unbreaking: 5, thorns: 3}

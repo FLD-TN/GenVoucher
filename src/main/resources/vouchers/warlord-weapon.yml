@@ -4,32 +4,32 @@ material: CHEST
 name: '&#EFAB50&lᴡ&#EFA852&lᴀ&#F0A653&lʀ&#F0A355&lʟ&#F0A156&lᴏ&#F19E58&lʀ&#F19B59&lᴅ &#F1995B&lᴡ&#F2965C&lᴇ&#F2945E&lᴀ&#F29160&lᴘ&#F38E61&lᴏ&#F38C63&lɴ &#F38964&lʙ&#F48666&lᴜ&#F48467&lɴ&#F48169&lᴅ&#F57F6A&lʟ&#F57C6C&lᴇ'
 glint: true
 lore-top:
-  - '&7Trọn bộ vũ khí Netherite'
-  - '&7đã phù phép cho mọi trận đấu.'
+  - '&7Kho vũ khí của Warlord,'
+  - '&7phù phép sẵn, cầm là đánh.'
 combat-block: true
 rewards:
-  axe:
-    weight: 1
-    gear:
-      material: NETHERITE_AXE
-      enchants: {sharpness: 5, unbreaking: 5, fire_aspect: 3, knockback: 2}
-  spear:
-    weight: 1
-    gear:
-      material: NETHERITE_SPEAR
-      enchants: {lunge: 3, sharpness: 5, unbreaking: 5, fire_aspect: 2, knockback: 2}
   sword:
     weight: 1
     gear:
       material: NETHERITE_SWORD
-      enchants: {sharpness: 5, unbreaking: 5, fire_aspect: 3, knockback: 2}
+      enchants: {sharpness: 5, unbreaking: 5, fire_aspect: 2, knockback: 1}
+  axe:
+    weight: 1
+    gear:
+      material: NETHERITE_AXE
+      enchants: {sharpness: 5, unbreaking: 5, fire_aspect: 2}
+  spear:
+    weight: 1
+    gear:
+      material: NETHERITE_SPEAR
+      enchants: {sharpness: 5, lunge: 3, unbreaking: 5, knockback: 1}
   bow:
     weight: 1
     gear:
       material: BOW
-      enchants: {unbreaking: 5, power: 5, punch: 3, infinity: 1, flame: 4}
+      enchants: {power: 5, punch: 2, flame: 2, infinity: 1, unbreaking: 5}
   crossbow:
     weight: 1
     gear:
       material: CROSSBOW
-      enchants: {unbreaking: 5, quick_charge: 5, multishot: 1, piercing: 4}
+      enchants: {quick_charge: 4, multishot: 1, piercing: 4, unbreaking: 5}

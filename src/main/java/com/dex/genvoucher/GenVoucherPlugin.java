@@ -199,10 +199,7 @@ public final class GenVoucherPlugin extends JavaPlugin {
         return out;
     }
 
-    /**
-     * "(Sharp 5, Unb 5, FA 3)" in the colours of GenEnchant, short names of gui.yml voucher.enchant-short, at most
-     * voucher.enchants-per-line per line (short lore lines).
-     */
+    /** The enchants of a gear reward, full names in the colours of GenEnchant, voucher.enchants-per-line per line. */
     private List<String> enchantLines(Map<String, Integer> enchants) {
         var rules = GenMenuApi.enchantRules();
         List<String> parts = new ArrayList<>();
@@ -214,16 +211,15 @@ public final class GenVoucherPlugin extends JavaPlugin {
                 var m = java.util.regex.Pattern.compile("^((?:&#[0-9A-Fa-f]{6}|&[0-9a-fk-orA-FK-OR])+)").matcher(full);
                 if (m.find()) color = m.group(1);
             }
-            String shortName = gui.str("voucher.enchant-short." + key, full == null ? key : Text.plain(full));
-            parts.add(color + shortName + (e.getValue() > 1 ? " " + e.getValue() : ""));
+            // full names (owner 30/11/2026: short ones like Unb / FA nobody understands), voucher.enchant-names to rename
+            String shown = gui.str("voucher.enchant-names." + key, full == null ? key : Text.plain(full));
+            parts.add(color + shown + (e.getValue() > 1 ? " " + e.getValue() : ""));
         }
-        int per = Math.max(1, gui.integer("voucher.enchants-per-line", 3));
+        int per = Math.max(1, gui.integer("voucher.enchants-per-line", 2));
         List<String> out = new ArrayList<>();
         for (int i = 0; i < parts.size(); i += per) {
-            String joined = String.join(gui.str("voucher.enchant-separator", "&8, "), parts.subList(i, Math.min(parts.size(), i + per)));
-            String fmt = i == 0 ? gui.str("voucher.enchant-line", "    &8(%enchants%&8)") : gui.str("voucher.enchant-line-more", "     %enchants%&8)");
-            if (i + per < parts.size()) fmt = i == 0 ? gui.str("voucher.enchant-line-open", "    &8(%enchants%&8,") : gui.str("voucher.enchant-line-mid", "     %enchants%&8,");
-            out.add(Text.fill(fmt, "enchants", joined));
+            String joined = String.join(gui.str("voucher.enchant-separator", "&7, "), parts.subList(i, Math.min(parts.size(), i + per)));
+            out.add(Text.fill(gui.str("voucher.enchant-line", "    %enchants%"), "enchants", joined));
         }
         return out;
     }
