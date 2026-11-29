@@ -37,7 +37,10 @@ public final class GenVoucherPlugin extends JavaPlugin {
 
     /** Default voucher files, written when the vouchers folder is created. */
     static final List<String> DEFAULTS = List.of("hom-koth", "hom-bang-hoi-chien", "may-thuong", "may-hiem",
-            "may-su-thi", "may-huyen-thoai", "totem-ngau-nhien", "bo-koth-dac-biet");
+            "may-su-thi", "may-huyen-thoai", "totem-ngau-nhien", "bo-koth-dac-biet",
+            "phieu-kit-legend", "phieu-kit-champion", "phieu-kit-zeus", "phieu-kit-ultimate");
+    /** The defaults of 0.1.0 (a server that has its vouchers folder already got them). */
+    private static final List<String> FIRST_DEFAULTS = DEFAULTS.subList(0, 8);
 
     private NamespacedKey key;
     private volatile Cfg cfg;
@@ -60,14 +63,45 @@ public final class GenVoucherPlugin extends JavaPlugin {
         getLogger().info("GenVoucher " + getPluginMeta().getVersion() + " enabled: " + vouchers.size() + " voucher(s)");
     }
 
+    /**
+     * Each default voucher file is written once: a new default (a jar update, e.g. the kit vouchers of 29/11/2026)
+     * reaches a server that has its folder already, a file the owner deleted is not written again
+     * (vouchers/.defaults lists what was offered).
+     */
+    private void offerDefaults(File dir) {
+        File list = new File(dir, ".defaults");
+        java.util.Set<String> offered = new java.util.LinkedHashSet<>();
+        try {
+            if (list.isFile()) {
+                for (String l : java.nio.file.Files.readAllLines(list.toPath())) if (!l.isBlank()) offered.add(l.trim());
+            } else if (dir.isDirectory()) {
+                offered.addAll(FIRST_DEFAULTS);
+            }
+        } catch (java.io.IOException ex) {
+            getLogger().warning("Cannot read vouchers/.defaults: " + ex.getMessage());
+        }
+        boolean changed = false;
+        for (String id : DEFAULTS) {
+            if (offered.contains(id)) continue;
+            if (!new File(dir, id + ".yml").isFile()) saveResource("vouchers/" + id + ".yml", false);
+            offered.add(id);
+            changed = true;
+        }
+        if (!changed) return;
+        try {
+            dir.mkdirs();
+            java.nio.file.Files.write(list.toPath(), offered);
+        } catch (java.io.IOException ex) {
+            getLogger().warning("Cannot write vouchers/.defaults: " + ex.getMessage());
+        }
+    }
+
     public void reload() {
         cfg = Cfg.load(this, "config.yml");
         gui = Cfg.load(this, "gui.yml");
         messages = new Messages(Cfg.load(this, "messages.yml"));
         File dir = new File(getDataFolder(), "vouchers");
-        if (!dir.exists()) {
-            for (String id : DEFAULTS) saveResource("vouchers/" + id + ".yml", false);
-        }
+        offerDefaults(dir);
         Map<String, Voucher> out = new LinkedHashMap<>();
         File[] files = dir.listFiles((d, n) -> n.toLowerCase(Locale.ROOT).endsWith(".yml"));
         if (files != null) {
@@ -141,6 +175,15 @@ public final class GenVoucherPlugin extends JavaPlugin {
                         "count", v.rewards().size() - max));
                 break;
             }
+            // a kit (owner 29/11/2026, Pika kit vouchers): every item of the kit
+            List<ItemStack> kitItems = kitItems(r);
+            if (kitItems != null) {
+                for (ItemStack k : kitItems) {
+                    out.add(Text.fill(gui.str("voucher.reward-line", " &8- &f%amount%x %item%"), "amount", k.getAmount(),
+                            "item", name(k)));
+                }
+                continue;
+            }
             out.add(Text.fill(gui.str("voucher.reward-line", " &8- &f%amount%x %item%"), "amount", r.amountText(),
                     "item", name(display(r, null))));
         }
@@ -190,7 +233,18 @@ public final class GenVoucherPlugin extends JavaPlugin {
 
     /** What a reward looks like in menus and lore. */
     ItemStack display(Voucher.Reward r, Integer amount) {
-        ItemStack it = r.kind().equals("command") ? null : build(r, amount == null ? r.minAmount() : amount, null);
+        if (r.kind().equals("kit")) {
+            var k = GenMenuApi.kitPreview(r.spec().toLowerCase(Locale.ROOT));
+            if (k != null && r.displayName().isEmpty()) {
+                ItemStack it = new ItemStack(k.icon() == null ? Material.CHEST : k.icon());
+                ItemMeta meta = it.getItemMeta();
+                meta.displayName(Text.color(k.name()));
+                it.setItemMeta(meta);
+                return it;
+            }
+        }
+        ItemStack it = r.kind().equals("command") || r.kind().equals("kit") ? null
+                : build(r, amount == null ? r.minAmount() : amount, null);
         if (it == null) {
             it = new ItemStack(material(r.displayMaterial(), Material.PAPER));
             ItemMeta meta = it.getItemMeta();
@@ -214,6 +268,16 @@ public final class GenVoucherPlugin extends JavaPlugin {
     }
 
     /** Legacy (&) name of an item: its display name, else the vanilla name. */
+    /** The items of a kit reward (copies, read only), {@code null} for other rewards or an unknown kit. */
+    List<ItemStack> kitItems(Voucher.Reward r) {
+        if (!r.kind().equals("kit")) return null;
+        var k = GenMenuApi.kitPreview(r.spec().toLowerCase(Locale.ROOT));
+        if (k == null || k.items().isEmpty()) return null;
+        List<ItemStack> out = new ArrayList<>();
+        for (ItemStack it : k.items()) if (it != null) out.add(it.clone());
+        return out;
+    }
+
     static String name(ItemStack it) {
         if (it == null) return "?";
         ItemMeta meta = it.getItemMeta();
@@ -288,7 +352,14 @@ public final class GenVoucherPlugin extends JavaPlugin {
             int amount = r.minAmount() == r.maxAmount() ? r.minAmount()
                     : ThreadLocalRandom.current().nextInt(r.minAmount(), r.maxAmount() + 1);
             String itemName;
-            if (r.kind().equals("command")) {
+            if (r.kind().equals("kit")) {
+                // GenKits gives the kit (its look, its origin tag); once per voucher opened
+                String kit = r.spec().toLowerCase(Locale.ROOT);
+                for (int i = 0; i < Math.max(1, amount); i++) {
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "genkits give " + p.getName() + " " + kit);
+                }
+                itemName = name(display(r, amount));
+            } else if (r.kind().equals("command")) {
                 for (String c : r.commands()) {
                     if (c.isBlank()) continue;
                     Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", p.getName(), "amount", amount));

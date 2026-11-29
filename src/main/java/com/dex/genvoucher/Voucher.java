@@ -45,7 +45,7 @@ public record Voucher(String id, Type type, int picks, boolean unique, String ma
                 List.copyOf(rewards));
     }
 
-    /** One reward line. {@code kind}: gear, gear-template, gencore, voucher, command, item. */
+    /** One reward line. {@code kind}: gear, gear-template, gencore, voucher, command, item, kit (GenKits kit id). */
     public record Reward(String id, int weight, String kind, String spec, int minAmount, int maxAmount, boolean rare,
                          String material, Map<String, Integer> enchants, String displayMaterial, String displayName,
                          List<String> commands) {
@@ -53,7 +53,7 @@ public record Voucher(String id, Type type, int picks, boolean unique, String ma
         static Reward read(String voucher, String id, Cfg r, Logger log) {
             String kind = null;
             String spec = "";
-            for (String k : List.of("gear-template", "gencore", "voucher", "command", "gear", "item")) {
+            for (String k : List.of("gear-template", "gencore", "voucher", "command", "kit", "gear", "item")) {
                 if (r.has(k)) {
                     kind = k;
                     spec = k.equals("gear") || k.equals("item") ? r.str(k + ".material", r.str(k, "")) : r.str(k, "");
@@ -62,7 +62,7 @@ public record Voucher(String id, Type type, int picks, boolean unique, String ma
             }
             if (kind == null) {
                 log.warning("[vouchers/" + voucher + ".yml] reward " + id + ": no gear / gear-template / gencore / voucher"
-                        + " / command / item, left out");
+                        + " / command / kit / item, left out");
                 return null;
             }
             String amount = r.str("amount", "1").trim();

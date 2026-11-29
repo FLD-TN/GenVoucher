@@ -33,7 +33,19 @@ public final class PreviewMenu extends Gui {
     }
 
     private int pages() {
-        return Math.max(1, (voucher.rewards().size() + perPage() - 1) / perPage());
+        return Math.max(1, (entries().size() + perPage() - 1) / perPage());
+    }
+
+    /** What the menu shows: every reward, a kit reward as each of its items (owner 29/11/2026). */
+    private List<ItemStack> entries() {
+        List<ItemStack> out = new ArrayList<>();
+        int total = voucher.totalWeight();
+        for (Voucher.Reward r : voucher.rewards()) {
+            List<ItemStack> kit = plugin.kitItems(r);
+            if (kit != null) out.addAll(kit);
+            else out.add(icon(r, total));
+        }
+        return out;
     }
 
     @Override
@@ -50,12 +62,12 @@ public final class PreviewMenu extends Gui {
     @Override
     protected void draw() {
         int[] slots = layout.all('O');
-        int total = voucher.totalWeight();
+        List<ItemStack> all = entries();
         int from = page * perPage();
         for (int i = 0; i < slots.length; i++) {
             int idx = from + i;
-            if (idx >= voucher.rewards().size()) break;
-            set(slots[i], icon(voucher.rewards().get(idx), total), null);
+            if (idx >= all.size()) break;
+            set(slots[i], all.get(idx), null);
         }
         ItemStack fill = Icons.filler(Icons.material(plugin.gui().str("preview.filler", "GRAY_STAINED_GLASS_PANE"),
                 Material.GRAY_STAINED_GLASS_PANE));

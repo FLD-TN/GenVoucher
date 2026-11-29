@@ -1,0 +1,15 @@
+# Phiếu Kit Zeus (owner 29/11/2026, như Pika Kit Voucher trong crate): chuột phải nhận đồ của kit Zeus 1 lần
+# (genkits give: không mở khoá kit, không tính hồi chiêu). Shift + chuột phải xem trước đồ trong kit.
+# Phát: /gv give <người> phieu-kit-zeus [số]. Đồ trong kit sửa ở GenKits kits.yml (kits.zeus), phiếu tự theo.
+type: FIXED
+material: PAINTING
+name: '&#FFF27A&lPhiếu Kit Zeus'
+glint: false
+lore-top:
+  - '&7Nhận ngay toàn bộ đồ của'
+  - '&7kit &#FFF27AZeus&7.'
+combat-block: true
+rewards:
+  kit:
+    weight: 1
+    kit: zeus
