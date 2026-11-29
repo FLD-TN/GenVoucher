@@ -3,7 +3,7 @@
 # Phát: /gv give <người> phieu-kit-ultimate [số]. Đồ trong kit sửa ở GenKits kits.yml (kits.ultimate), phiếu tự theo.
 type: FIXED
 material: PAINTING
-name: '&x&d&6&4&d&c&d&lP&x&d&c&5&5&c&a&lh&x&e&1&5&d&c&6&li&x&e&7&6&5&c&3&lế&x&e&c&6&c&b&f&lu &x&f&2&7&4&b&c&lK&x&f&7&7&c&b&8&li&x&f&d&8&4&b&5&lt &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
+name: '&#D64DCD&lPhiếu Kit &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
 glint: false
 lore-top:
   - '&7Nhận ngay toàn bộ đồ của'

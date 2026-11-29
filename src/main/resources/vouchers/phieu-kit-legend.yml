@@ -3,7 +3,7 @@
 # Phát: /gv give <người> phieu-kit-legend [số]. Đồ trong kit sửa ở GenKits kits.yml (kits.legend), phiếu tự theo.
 type: FIXED
 material: PAINTING
-name: '&x&f&f&5&c&6&c&lP&x&f&9&5&4&6&5&lh&x&f&4&4&d&5&f&li&x&e&e&4&5&5&8&lế&x&e&8&3&d&5&1&lu &x&e&2&3&5&4&a&lK&x&d&d&2&e&4&4&li&x&d&7&2&6&3&d&lt &x&f&f&5&c&6&c&lʟ&x&f&7&5&1&6&3&lᴇ&x&e&f&4&6&5&9&lɢ&x&e&7&3&c&5&0&lᴇ&x&d&f&3&1&4&6&lɴ&x&d&7&2&6&3&d&lᴅ'
+name: '&#FF5C6C&lPhiếu Kit &x&f&f&5&c&6&c&lʟ&x&f&7&5&1&6&3&lᴇ&x&e&f&4&6&5&9&lɢ&x&e&7&3&c&5&0&lᴇ&x&d&f&3&1&4&6&lɴ&x&d&7&2&6&3&d&lᴅ'
 glint: false
 lore-top:
   - '&7Nhận ngay toàn bộ đồ của'
