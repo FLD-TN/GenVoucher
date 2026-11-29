@@ -38,7 +38,8 @@ public final class GenVoucherPlugin extends JavaPlugin {
     /** Default voucher files, written when the vouchers folder is created. */
     static final List<String> DEFAULTS = List.of("hom-koth", "hom-bang-hoi-chien", "may-thuong", "may-hiem",
             "may-su-thi", "may-huyen-thoai", "totem-ngau-nhien", "bo-koth-dac-biet",
-            "phieu-kit-legend", "phieu-kit-champion", "phieu-kit-zeus", "phieu-kit-ultimate");
+            "phieu-kit-legend", "phieu-kit-champion", "phieu-kit-zeus", "phieu-kit-ultimate",
+            "warlord-conqueror", "warlord-vanguard", "warlord-weapon", "warlord-gear");
     /** The defaults of 0.1.0 (a server that has its vouchers folder already got them). */
     private static final List<String> FIRST_DEFAULTS = DEFAULTS.subList(0, 8);
 

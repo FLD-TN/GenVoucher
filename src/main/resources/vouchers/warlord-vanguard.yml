@@ -1,0 +1,29 @@
+# Rương Warlord (owner 29/11/2026, như quà Eternal Crate của Pika). Phát: /gv give <người> warlord-vanguard [số]
+type: FIXED
+material: CHEST
+name: '&#EFAB50&lW&#F0A355&la&#F19B59&lr&#F2945E&ll&#F38C63&lo&#F48467&lr&#F57C6C&ld &#F2B23A&lVanguard &f&lSet'
+glint: true
+lore-top:
+  - '&7Bộ giáp đặc biệt'
+  - ''
+  - '&fProtection 5'
+  - '&fUnbreaking 5'
+lore-bottom:
+  - '&#F2B23AKhi trang bị đủ bộ:'
+  - '&#F2B23A[2] Nhận ít hơn &c10% &#F2B23Asát thương'
+  - '&#F2B23A[4] Gây thêm &c+5% &#F2B23Asát thương'
+  - '&#F2B23A[4] Nhận &bSpeed 1 &#F2B23Avĩnh viễn'
+combat-block: true
+rewards:
+  helmet:
+    weight: 1
+    gear-template: 'ARMOR:warlord_vanguard_helmet'
+  chestplate:
+    weight: 1
+    gear-template: 'ARMOR:warlord_vanguard_chestplate'
+  leggings:
+    weight: 1
+    gear-template: 'ARMOR:warlord_vanguard_leggings'
+  boots:
+    weight: 1
+    gear-template: 'ARMOR:warlord_vanguard_boots'
