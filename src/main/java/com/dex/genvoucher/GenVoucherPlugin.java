@@ -194,9 +194,18 @@ public final class GenVoucherPlugin extends JavaPlugin {
                 }
                 continue;
             }
-            out.add(Text.fill(line, "amount", r.amountText(), "item", name(display(r, null))));
+            ItemStack shownItem = display(r, null);
+            out.add(Text.fill(line, "amount", r.amountText(), "item", name(shownItem)));
             // owner 29/11/2026 (Pika bundles): the enchants of each gear item under it, server enchant colours
             if (r.kind().equals("gear") && !r.enchants().isEmpty()) out.addAll(enchantLines(r.enchants()));
+            // owner 30/11/2026: set pieces (gear-template) list the enchants of the GenItems template too
+            if (r.kind().equals("gear-template") && shownItem != null && !shownItem.getEnchantments().isEmpty()) {
+                Map<String, Integer> ench = new java.util.LinkedHashMap<>();
+                shownItem.getEnchantments().entrySet().stream()
+                        .sorted((a, b) -> enchantOrder(a.getKey().getKey().getKey()) - enchantOrder(b.getKey().getKey().getKey()))
+                        .forEach(e -> ench.put(e.getKey().getKey().getKey(), e.getValue()));
+                out.addAll(enchantLines(ench));
+            }
         }
         out.add("");
         // lore-bottom: after the reward list (set boosts of a set voucher...)
@@ -205,6 +214,15 @@ public final class GenVoucherPlugin extends JavaPlugin {
             out.add("");
         }
         return out;
+    }
+
+    /** Protection / Sharpness first, Unbreaking after, the rest at the end (template enchants come unordered). */
+    private static int enchantOrder(String key) {
+        return switch (key) {
+            case "protection", "sharpness", "power" -> 0;
+            case "unbreaking" -> 1;
+            default -> 2;
+        };
     }
 
     /** The enchants of a gear reward, full names in the colours of GenEnchant, voucher.enchants-per-line per line. */

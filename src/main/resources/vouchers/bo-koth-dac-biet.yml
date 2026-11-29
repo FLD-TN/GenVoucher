@@ -11,13 +11,12 @@ name: '&c&lKing Of The Hills Bundle'
 glint: true
 lore-top:
   - '&7Bộ trang bị đặc biệt'
-# Sau danh sách quà: hiệu ứng của bộ (GenItems sets.yml koth-special)
+contents-head: '&#E84040&lGồm có'
+reward-line: ' &#E84040• &f%item%'
 lore-bottom:
-  - '&cKhi trang bị đủ bộ:'
-  - '&7[2] Gây thêm &c+5% &7sát thương'
-  - '&7lên kẻ địch'
-  - '&7[4] Gây thêm &c+5% &7sát thương'
-  - '&7lên kẻ địch &7&ncầm kiếm'
+  - '&#E84040&lHiệu ứng bộ:'
+  - '&#E84040• &f[2] &7Gây thêm &c+5% &7sát thương lên kẻ địch'
+  - '&#E84040• &f[4] &7Gây thêm &c+5% &7sát thương lên kẻ địch cầm kiếm'
 combat-block: true
 rewards:
   helmet:
