@@ -14,6 +14,8 @@ lore-top:
 lore-bottom:
   - '&7Có đủ mọi Gói quà thì'
   - '&7không dùng được phiếu.'
+  - ''
+  - '&7Thông tin gói quà tại &e/shopclass'
 show-rewards: false
 owned-message: '&#FF6B6B✘ Bạn đã sở hữu mọi Gói quà'
 combat-block: true

@@ -1,0 +1,24 @@
+# Rương Warlord (owner 30/11/2026, như Upgrade Bundle của Pika Eternal Crate). Phát: /gv give <người> warlord-upgrade [số]
+type: FIXED
+material: CHEST
+name: '&#FFD86B&lᴡ&#FED268&lᴀ&#FDCC66&lʀ&#FCC763&lʟ&#FBC161&lᴏ&#FBBB5E&lʀ&#FAB55C&lᴅ &#F9AF59&lᴜ&#F8AA56&lᴘ&#F7A454&lɢ&#F69E51&lʀ&#F5984F&lᴀ&#F4934C&lᴅ&#F38D49&lᴇ &#F28747&lʙ&#F28144&lᴜ&#F17B42&lɴ&#F0763F&lᴅ&#EF703D&lʟ&#EE6A3A&lᴇ'
+glint: true
+lore-top:
+  - '&7Đồ nâng cấp của Warlord,'
+  - '&7phá nhanh và mạnh thêm cho base.'
+contents-head: '&#F6A152&lGồm có'
+reward-line: ' &#F6A152• &f%amount%x %item%'
+combat-block: true
+rewards:
+  breaker:
+    weight: 1
+    amount: 2
+    gencore: 'bomb instant-breaker'
+  gen-token:
+    weight: 1
+    amount: 2
+    gencore: 'tactical generator-upgrade-token'
+  strength-bomb:
+    weight: 1
+    amount: 2
+    gencore: 'tactical block-strength-bomb'
