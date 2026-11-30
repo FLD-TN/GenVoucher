@@ -11,6 +11,8 @@ inventory-full: '&#FFD166(!) Túi đồ đầy, phần thưởng đã rơi ra đ
 in-combat: '&#FF6B6B✘ Không thể sử dụng vật phẩm này khi đang ở trạng thái giao tranh.'
 cooldown: '&#FF6B6B✘ Vật phẩm đang hồi. Thử lại sau &f%seconds% giây'
 empty: '&#FF6B6B✘ Voucher này chưa có phần thưởng'
+# Mọi phần thưởng của phiếu đã sở hữu (owned-permission), phiếu không bị mất. Phiếu có owned-message thì dùng câu đó
+all-owned: '&#FF6B6B✘ Bạn đã sở hữu mọi phần thưởng của phiếu này'
 unknown: '&#FF6B6B✘ Voucher này không còn tồn tại'
 no-permission: '&#FF6B6B✘ Bạn không có quyền dùng lệnh này'
 # Báo toàn server khi ra món hiếm (rare: true). %player% %item% %voucher%

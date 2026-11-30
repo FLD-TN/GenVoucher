@@ -1,0 +1,41 @@
+# Gói Buff (owner 30/11/2026): Buff 30 phút (Buff thường 10 phút). Phát: /gv give <người> goi-buff [số]
+# Phần thưởng: gear, gear-template, gencore ('totem <id> <phút>' = Buff có thời gian riêng), voucher, command (lệnh
+#   console, %player%, kèm display để hiện tên), item, kit. owned-permission: người đã có quyền này không nhận món đó
+#   (không ra khi random); mọi món đã có = không mở được, phiếu giữ nguyên, báo owned-message.
+# lore-name: chữ hiện ở dòng quà trong lore thay tên vật phẩm.
+type: FIXED
+material: CHEST
+name: '&#7CFC9A&lGói Buff'
+glint: true
+lore-top:
+  - '&7Buff loại &f30 phút&7, dùng cho'
+  - '&7cả tấn công lẫn phòng thủ.'
+contents-head: '&#7CFC9A&lGồm có'
+reward-line: ' &#7CFC9A• &f%amount%x %item%'
+combat-block: true
+rewards:
+  money:
+    weight: 1
+    amount: 2
+    gencore: 'totem money 30'
+    lore-name: '&aMoney &fBuff &7(30 phút, x3 Generators Drop)'
+  mining:
+    weight: 1
+    amount: 2
+    gencore: 'totem mining 30'
+    lore-name: '&6Mining &fBuff &7(30 phút, Đào nhanh III)'
+  strength:
+    weight: 1
+    amount: 2
+    gencore: 'totem strength 30'
+    lore-name: '&cStrength &fBuff &7(30 phút, Sức mạnh I)'
+  regen:
+    weight: 1
+    amount: 2
+    gencore: 'totem regen 30'
+    lore-name: '&dRegen &fBuff &7(30 phút, Hồi máu I)'
+  weakness:
+    weight: 1
+    amount: 2
+    gencore: 'totem weakness 30'
+    lore-name: '&#9AB8E0Weakness &fBuff &7(30 phút, Suy yếu I)'

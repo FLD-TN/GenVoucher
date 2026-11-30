@@ -39,7 +39,8 @@ public final class GenVoucherPlugin extends JavaPlugin {
     static final List<String> DEFAULTS = List.of("hom-koth", "hom-bang-hoi-chien", "may-thuong", "may-hiem",
             "may-su-thi", "may-huyen-thoai", "totem-ngau-nhien", "bo-koth-dac-biet",
             "phieu-kit-legend", "phieu-kit-champion", "phieu-kit-zeus", "phieu-kit-ultimate",
-            "warlord-conqueror", "warlord-vanguard", "warlord-weapon", "warlord-gear");
+            "warlord-conqueror", "warlord-vanguard", "warlord-weapon", "warlord-gear",
+            "phieu-premium-pass", "goi-buff", "goi-qua-ngau-nhien");
     /** The defaults of 0.1.0 (a server that has its vouchers folder already got them). */
     private static final List<String> FIRST_DEFAULTS = DEFAULTS.subList(0, 8);
 
@@ -195,7 +196,7 @@ public final class GenVoucherPlugin extends JavaPlugin {
                 continue;
             }
             ItemStack shownItem = display(r, null);
-            out.add(Text.fill(line, "amount", r.amountText(), "item", name(shownItem)));
+            out.add(Text.fill(line, "amount", r.amountText(), "item", r.loreName().isEmpty() ? name(shownItem) : r.loreName()));
             // owner 29/11/2026 (Pika bundles): the enchants of each gear item under it, server enchant colours
             if (r.kind().equals("gear") && !r.enchants().isEmpty()) out.addAll(enchantLines(r.enchants()));
             // owner 30/11/2026: set pieces (gear-template) list the enchants of the GenItems template too
@@ -356,9 +357,12 @@ public final class GenVoucherPlugin extends JavaPlugin {
     // ------------------------------------------------------------------ opening
 
     /** Rewards picked for one opening. */
-    List<Voucher.Reward> roll(Voucher v) {
+    List<Voucher.Reward> roll(Voucher v, Player p) {
         List<Voucher.Reward> pool = new ArrayList<>();
-        for (Voucher.Reward r : v.rewards()) if (r.weight() > 0 || v.type() == Voucher.Type.FIXED) pool.add(r);
+        for (Voucher.Reward r : v.rewards()) {
+            if (!r.ownedPermission().isEmpty() && p.hasPermission(r.ownedPermission())) continue;
+            if (r.weight() > 0 || v.type() == Voucher.Type.FIXED) pool.add(r);
+        }
         if (v.type() == Voucher.Type.FIXED) return pool;
         int n = v.type() == Voucher.Type.RANDOM ? 1 : v.picks();
         List<Voucher.Reward> out = new ArrayList<>();
@@ -399,13 +403,22 @@ public final class GenVoucherPlugin extends JavaPlugin {
         }
         ItemStack held = p.getInventory().getItem(hand);
         if (held == null || !v.id().equals(idOf(held))) return;
+        List<Voucher.Reward> got = roll(v, p);
+        // everything this voucher gives is owned already: the voucher stays
+        if (got.isEmpty()) {
+            if (v.ownedMessage().isEmpty()) {
+                messages.send(p, "all-owned");
+            } else {
+                p.sendMessage(Text.color(messages.raw("prefix") + v.ownedMessage()));
+            }
+            return;
+        }
         // the voucher goes first: no way to open it twice
         held.setAmount(held.getAmount() - 1);
         p.getInventory().setItem(hand, held.getAmount() <= 0 ? null : held);
         if (v.cooldownSeconds() > 0) cooldowns.put(ck, now + v.cooldownSeconds() * 1000L);
         cooldowns.values().removeIf(u -> u <= now);
 
-        List<Voucher.Reward> got = roll(v);
         messages.send(p, "opened", "voucher", v.name());
         boolean dropped = false;
         for (Voucher.Reward r : got) {

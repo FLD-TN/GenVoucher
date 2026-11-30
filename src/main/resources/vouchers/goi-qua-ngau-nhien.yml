@@ -1,0 +1,111 @@
+# Phiếu Gói Quà Ngẫu Nhiên (owner 30/11/2026, class ngẫu nhiên): mở khoá vĩnh viễn 1 Gói quà (Shop Xu > Gói quà)
+# người chơi CHƯA có. Có đủ mọi Gói thì không mở được. Phát: /gv give <người> goi-qua-ngau-nhien [số]
+# Phần thưởng: gear, gear-template, gencore ('totem <id> <phút>' = Buff có thời gian riêng), voucher, command (lệnh
+#   console, %player%, kèm display để hiện tên), item, kit. owned-permission: người đã có quyền này không nhận món đó
+#   (không ra khi random); mọi món đã có = không mở được, phiếu giữ nguyên, báo owned-message.
+# lore-name: chữ hiện ở dòng quà trong lore thay tên vật phẩm.
+type: RANDOM
+material: BOOK
+name: '&#FFB347&lPhiếu Gói Quà Ngẫu Nhiên'
+glint: true
+lore-top:
+  - '&7Mở khoá vĩnh viễn 1 &6Gói quà'
+  - '&7ngẫu nhiên mà bạn chưa có.'
+lore-bottom:
+  - '&7Có đủ mọi Gói quà thì'
+  - '&7không dùng được phiếu.'
+show-rewards: false
+owned-message: '&#FF6B6B✘ Bạn đã sở hữu mọi Gói quà'
+combat-block: true
+rewards:
+  generator:
+    weight: 1
+    owned-permission: 'gencore.class.generator'
+    command: 'lp user %player% permission set gencore.class.generator true'
+    display:
+      material: BOOK
+      name: '&6Gói Generator'
+  netherite:
+    weight: 1
+    owned-permission: 'gencore.class.netherite'
+    command: 'lp user %player% permission set gencore.class.netherite true'
+    display:
+      material: BOOK
+      name: '&6Gói Netherite'
+  archer:
+    weight: 1
+    owned-permission: 'gencore.class.archer'
+    command: 'lp user %player% permission set gencore.class.archer true'
+    display:
+      material: BOOK
+      name: '&6Gói Archer'
+  protection:
+    weight: 1
+    owned-permission: 'gencore.class.protection'
+    command: 'lp user %player% permission set gencore.class.protection true'
+    display:
+      material: BOOK
+      name: '&6Gói Protection'
+  swordsman:
+    weight: 1
+    owned-permission: 'gencore.class.swordsman'
+    command: 'lp user %player% permission set gencore.class.swordsman true'
+    display:
+      material: BOOK
+      name: '&6Gói Swordsman'
+  axeman:
+    weight: 1
+    owned-permission: 'gencore.class.axeman'
+    command: 'lp user %player% permission set gencore.class.axeman true'
+    display:
+      material: BOOK
+      name: '&6Gói Axeman'
+  fighter:
+    weight: 1
+    owned-permission: 'gencore.class.fighter'
+    command: 'lp user %player% permission set gencore.class.fighter true'
+    display:
+      material: BOOK
+      name: '&6Gói Fighter'
+  base:
+    weight: 1
+    owned-permission: 'gencore.class.base'
+    command: 'lp user %player% permission set gencore.class.base true'
+    display:
+      material: BOOK
+      name: '&6Gói Base'
+  bombs:
+    weight: 1
+    owned-permission: 'gencore.class.bombs'
+    command: 'lp user %player% permission set gencore.class.bombs true'
+    display:
+      material: BOOK
+      name: '&6Gói Bombs'
+  totems:
+    weight: 1
+    owned-permission: 'gencore.class.totems'
+    command: 'lp user %player% permission set gencore.class.totems true'
+    display:
+      material: BOOK
+      name: '&6Gói Buff'
+  pets:
+    weight: 1
+    owned-permission: 'gencore.class.pets'
+    command: 'lp user %player% permission set gencore.class.pets true'
+    display:
+      material: BOOK
+      name: '&6Gói Bùa'
+  upgrader:
+    weight: 1
+    owned-permission: 'gencore.class.upgrader'
+    command: 'lp user %player% permission set gencore.class.upgrader true'
+    display:
+      material: BOOK
+      name: '&6Gói Upgrader'
+  rune:
+    weight: 1
+    owned-permission: 'gencore.class.rune'
+    command: 'lp user %player% permission set gencore.class.rune true'
+    display:
+      material: BOOK
+      name: '&6Gói Rune'

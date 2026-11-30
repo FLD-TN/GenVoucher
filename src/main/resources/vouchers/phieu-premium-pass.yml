@@ -1,0 +1,28 @@
+# Phiếu Premium Pass (owner 30/11/2026): mở Premium Pass của mùa này (như mua ở Shop Xu > Pass, hết mùa tự mất).
+# Phát: /gv give <người> phieu-premium-pass [số]
+# Phần thưởng: gear, gear-template, gencore ('totem <id> <phút>' = Buff có thời gian riêng), voucher, command (lệnh
+#   console, %player%, kèm display để hiện tên), item, kit. owned-permission: người đã có quyền này không nhận món đó
+#   (không ra khi random); mọi món đã có = không mở được, phiếu giữ nguyên, báo owned-message.
+# lore-name: chữ hiện ở dòng quà trong lore thay tên vật phẩm.
+type: FIXED
+material: PAPER
+name: '&#5AB8FF&lPhiếu Premium Pass'
+glint: true
+lore-top:
+  - '&7Mở khoá &#5AB8FFPremium Pass &7mùa này,'
+  - '&7nhận thêm quà premium ở'
+  - '&7mọi Level.'
+lore-bottom:
+  - '&7Đã có Premium Pass thì'
+  - '&7không dùng được phiếu.'
+show-rewards: false
+owned-message: '&#FF6B6B✘ Bạn đã có Premium Pass mùa này'
+combat-block: true
+rewards:
+  premium:
+    weight: 1
+    owned-permission: 'genlevel.premium'
+    command: 'genlevel premium %player% on'
+    display:
+      material: PAPER
+      name: '&#5AB8FFPremium Pass'

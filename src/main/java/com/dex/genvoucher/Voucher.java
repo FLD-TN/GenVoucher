@@ -15,7 +15,7 @@ import java.util.logging.Logger;
 public record Voucher(String id, Type type, int picks, boolean unique, String material, String itemModel, String name,
                       List<String> loreTop, List<String> loreBottom, boolean glint, boolean combatBlock,
                       int cooldownSeconds, List<Reward> rewards, String contentsHead, String rewardLine,
-                      boolean showRewards) {
+                      boolean showRewards, String ownedMessage) {
 
     public enum Type { LOOTBOX, RANDOM, FIXED }
 
@@ -46,13 +46,15 @@ public record Voucher(String id, Type type, int picks, boolean unique, String ma
                 List.copyOf(rewards),
                 // owner 30/11/2026 (Pika look): own head / reward line per voucher, show-rewards: false = only lore-top / -bottom
                 c.has("contents-head") ? c.str("contents-head", "") : null,
-                c.has("reward-line") ? c.str("reward-line", "") : null, c.bool("show-rewards", true));
+                c.has("reward-line") ? c.str("reward-line", "") : null, c.bool("show-rewards", true),
+                // sent instead of messages.yml all-owned when every reward is owned (owned-permission)
+                c.str("owned-message", ""));
     }
 
     /** One reward line. {@code kind}: gear, gear-template, gencore, voucher, command, item, kit (GenKits kit id). */
     public record Reward(String id, int weight, String kind, String spec, int minAmount, int maxAmount, boolean rare,
                          String material, Map<String, Integer> enchants, String displayMaterial, String displayName,
-                         List<String> commands) {
+                         List<String> commands, String ownedPermission, String loreName) {
 
         static Reward read(String voucher, String id, Cfg r, Logger log) {
             String kind = null;
@@ -92,7 +94,10 @@ public record Voucher(String id, Type type, int picks, boolean unique, String ma
                     ? List.of(r.str("command", "")) : r.list("command")) : List.of();
             return new Reward(id, Math.max(0, r.integer("weight", 1)), kind, spec.trim(), min, max, r.bool("rare", false),
                     kind.equals("gear") || kind.equals("item") ? r.str(kind + ".material", spec) : "",
-                    Map.copyOf(ench), r.str("display.material", "PAPER"), r.str("display.name", ""), commands);
+                    Map.copyOf(ench), r.str("display.material", "PAPER"), r.str("display.name", ""), commands,
+                    // owner 30/11/2026: owned-permission = left out for a player who has it (random Gói quà, Premium Pass);
+                    // lore-name = the line in the voucher lore ("Money Buff (30 phút)")
+                    r.str("owned-permission", "").trim(), r.str("lore-name", ""));
         }
 
         public String amountText() {
