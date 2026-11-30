@@ -1,0 +1,25 @@
+# Phiếu Hoạ Tiết Host (owner 30/11/2026): mở khoá vĩnh viễn hoạ tiết Host.
+# Phát: /gv give <người> phieu-hoa-tiet-host [số]
+# Hoạ tiết = quyền genenchant.trim.<id> (vĩnh viễn), gắn ở menu Enchant > Hoạ tiết giáp (giáp Netherite).
+# owned-permission: hoạ tiết đã có không ra; có hết = không mở được, phiếu giữ nguyên.
+type: FIXED
+material: HOST_ARMOR_TRIM_SMITHING_TEMPLATE
+name: '&#FF6E8A&lPhiếu Hoạ Tiết &f&lHost'
+glint: true
+lore-top:
+  - '&7Mở khoá vĩnh viễn hoạ tiết'
+  - '&7giáp &fHost&7.'
+lore-bottom:
+  - '&7Gắn ở menu Phù phép > Hoạ tiết giáp'
+  - '&7(giáp Netherite).'
+show-rewards: false
+owned-message: '&#FF6B6B✘ Bạn đã sở hữu hoạ tiết Host'
+combat-block: false
+rewards:
+  host:
+    weight: 1
+    owned-permission: 'genenchant.trim.host'
+    command: 'lp user %player% permission set genenchant.trim.host true'
+    display:
+      material: HOST_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Host'

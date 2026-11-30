@@ -1,0 +1,152 @@
+# Phiếu Hoạ Tiết Ngẫu Nhiên (owner 30/11/2026): mở khoá vĩnh viễn 1 hoạ tiết giáp CHƯA có.
+# Phát: /gv give <người> phieu-hoa-tiet-ngau-nhien [số]
+# Hoạ tiết = quyền genenchant.trim.<id> (vĩnh viễn), gắn ở menu Enchant > Hoạ tiết giáp (giáp Netherite).
+# owned-permission: hoạ tiết đã có không ra; có hết = không mở được, phiếu giữ nguyên.
+type: RANDOM
+material: SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE
+name: '&#FF6E8A&lPhiếu Hoạ Tiết Ngẫu Nhiên'
+glint: true
+lore-top:
+  - '&7Mở khoá vĩnh viễn 1 hoạ tiết'
+  - '&7giáp ngẫu nhiên bạn chưa có.'
+lore-bottom:
+  - '&#FF6E8A&lCó thể nhận'
+  - '&#FF6E8A• &fRib  &#FF6E8A• &fTide  &#FF6E8A• &fDune'
+  - '&#FF6E8A• &fSilence  &#FF6E8A• &fFlow  &#FF6E8A• &fSnout'
+  - '&#FF6E8A• &fEye  &#FF6E8A• &fWard  &#FF6E8A• &fBolt'
+  - '&#FF6E8A• &fCoast  &#FF6E8A• &fHost  &#FF6E8A• &fSentry'
+  - '&#FF6E8A• &fRaiser  &#FF6E8A• &fSpire  &#FF6E8A• &fWayfinder'
+  - '&#FF6E8A• &fShaper  &#FF6E8A• &fWild  &#FF6E8A• &fVex'
+  - ''
+  - '&7Gắn ở menu Phù phép > Hoạ tiết giáp'
+  - '&7(giáp Netherite).'
+show-rewards: false
+owned-message: '&#FF6B6B✘ Bạn đã sở hữu mọi hoạ tiết giáp'
+combat-block: false
+rewards:
+  rib:
+    weight: 1
+    owned-permission: 'genenchant.trim.rib'
+    command: 'lp user %player% permission set genenchant.trim.rib true'
+    display:
+      material: RIB_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Rib'
+  tide:
+    weight: 1
+    owned-permission: 'genenchant.trim.tide'
+    command: 'lp user %player% permission set genenchant.trim.tide true'
+    display:
+      material: TIDE_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Tide'
+  dune:
+    weight: 1
+    owned-permission: 'genenchant.trim.dune'
+    command: 'lp user %player% permission set genenchant.trim.dune true'
+    display:
+      material: DUNE_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Dune'
+  silence:
+    weight: 1
+    owned-permission: 'genenchant.trim.silence'
+    command: 'lp user %player% permission set genenchant.trim.silence true'
+    display:
+      material: SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Silence'
+  flow:
+    weight: 1
+    owned-permission: 'genenchant.trim.flow'
+    command: 'lp user %player% permission set genenchant.trim.flow true'
+    display:
+      material: FLOW_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Flow'
+  snout:
+    weight: 1
+    owned-permission: 'genenchant.trim.snout'
+    command: 'lp user %player% permission set genenchant.trim.snout true'
+    display:
+      material: SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Snout'
+  eye:
+    weight: 1
+    owned-permission: 'genenchant.trim.eye'
+    command: 'lp user %player% permission set genenchant.trim.eye true'
+    display:
+      material: EYE_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Eye'
+  ward:
+    weight: 1
+    owned-permission: 'genenchant.trim.ward'
+    command: 'lp user %player% permission set genenchant.trim.ward true'
+    display:
+      material: WARD_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Ward'
+  bolt:
+    weight: 1
+    owned-permission: 'genenchant.trim.bolt'
+    command: 'lp user %player% permission set genenchant.trim.bolt true'
+    display:
+      material: BOLT_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Bolt'
+  coast:
+    weight: 1
+    owned-permission: 'genenchant.trim.coast'
+    command: 'lp user %player% permission set genenchant.trim.coast true'
+    display:
+      material: COAST_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Coast'
+  host:
+    weight: 1
+    owned-permission: 'genenchant.trim.host'
+    command: 'lp user %player% permission set genenchant.trim.host true'
+    display:
+      material: HOST_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Host'
+  sentry:
+    weight: 1
+    owned-permission: 'genenchant.trim.sentry'
+    command: 'lp user %player% permission set genenchant.trim.sentry true'
+    display:
+      material: SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Sentry'
+  raiser:
+    weight: 1
+    owned-permission: 'genenchant.trim.raiser'
+    command: 'lp user %player% permission set genenchant.trim.raiser true'
+    display:
+      material: RAISER_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Raiser'
+  spire:
+    weight: 1
+    owned-permission: 'genenchant.trim.spire'
+    command: 'lp user %player% permission set genenchant.trim.spire true'
+    display:
+      material: SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Spire'
+  wayfinder:
+    weight: 1
+    owned-permission: 'genenchant.trim.wayfinder'
+    command: 'lp user %player% permission set genenchant.trim.wayfinder true'
+    display:
+      material: WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Wayfinder'
+  shaper:
+    weight: 1
+    owned-permission: 'genenchant.trim.shaper'
+    command: 'lp user %player% permission set genenchant.trim.shaper true'
+    display:
+      material: SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Shaper'
+  wild:
+    weight: 1
+    owned-permission: 'genenchant.trim.wild'
+    command: 'lp user %player% permission set genenchant.trim.wild true'
+    display:
+      material: WILD_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Wild'
+  vex:
+    weight: 1
+    owned-permission: 'genenchant.trim.vex'
+    command: 'lp user %player% permission set genenchant.trim.vex true'
+    display:
+      material: VEX_ARMOR_TRIM_SMITHING_TEMPLATE
+      name: '&fHoạ tiết Vex'
