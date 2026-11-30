@@ -1,0 +1,75 @@
+# Voucher Túi Đồ Boss (quà boss thế giới, theo Boss Lootbag của Pika 04/2026: mỗi túi chắc chắn 4 món giáp kim cương,
+#   80% Protection 2 / Unbreaking 2, 20% Protection 3 / Unbreaking 3). type: LOOTBOX (mở ra picks phần thưởng theo weight,
+#   unique-picks: false = có thể trùng), RANDOM (1 phần thưởng theo weight), FIXED (mọi phần thưởng).
+# Phần thưởng: gear (material + enchants, kiểu hiển thị GenItems), gear-template ('ARMOR:id' của GenItems),
+#   gencore ('gen <id>', 'totem <id>', 'tactical <id>', 'bomb <id>', 'block <id>'...), voucher (<id> voucher khác),
+#   command (lệnh console, %player% %amount%, kèm display để hiện trong menu), item (item vanilla).
+# weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
+# combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
+type: LOOTBOX
+picks: 4
+unique-picks: false
+material: BUNDLE
+name: '&cTúi Đồ Boss'
+glint: true
+lore-top:
+  - '&7Quà khi hạ boss thế giới'
+  - '&7Mở ra chắc chắn nhận &f4 &7món giáp'
+combat-block: true
+rewards:
+  helmet-2:
+    weight: 20
+    gear:
+      material: DIAMOND_HELMET
+      enchants:
+        protection: 2
+        unbreaking: 2
+  chestplate-2:
+    weight: 20
+    gear:
+      material: DIAMOND_CHESTPLATE
+      enchants:
+        protection: 2
+        unbreaking: 2
+  leggings-2:
+    weight: 20
+    gear:
+      material: DIAMOND_LEGGINGS
+      enchants:
+        protection: 2
+        unbreaking: 2
+  boots-2:
+    weight: 20
+    gear:
+      material: DIAMOND_BOOTS
+      enchants:
+        protection: 2
+        unbreaking: 2
+  helmet-3:
+    weight: 5
+    gear:
+      material: DIAMOND_HELMET
+      enchants:
+        protection: 3
+        unbreaking: 3
+  chestplate-3:
+    weight: 5
+    gear:
+      material: DIAMOND_CHESTPLATE
+      enchants:
+        protection: 3
+        unbreaking: 3
+  leggings-3:
+    weight: 5
+    gear:
+      material: DIAMOND_LEGGINGS
+      enchants:
+        protection: 3
+        unbreaking: 3
+  boots-3:
+    weight: 5
+    gear:
+      material: DIAMOND_BOOTS
+      enchants:
+        protection: 3
+        unbreaking: 3
