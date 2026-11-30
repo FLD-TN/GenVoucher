@@ -415,6 +415,18 @@ public final class GenVoucherPlugin extends JavaPlugin {
             }
             return;
         }
+        // amounts rolled before the space check: what is checked is what is given
+        List<Integer> amounts = new ArrayList<>();
+        for (Voucher.Reward r : got) {
+            amounts.add(r.minAmount() == r.maxAmount() ? r.minAmount()
+                    : ThreadLocalRandom.current().nextInt(r.minAmount(), r.maxAmount() + 1));
+        }
+        // owner 30/11/2026: a full bag cannot open a voucher (nothing drops on the ground), the voucher stays
+        if (!fits(p, hand, got, amounts)) {
+            messages.send(p, "inventory-full-open");
+            p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+            return;
+        }
         // the voucher goes first: no way to open it twice
         held.setAmount(held.getAmount() - 1);
         p.getInventory().setItem(hand, held.getAmount() <= 0 ? null : held);
@@ -423,9 +435,9 @@ public final class GenVoucherPlugin extends JavaPlugin {
 
         messages.send(p, "opened", "voucher", v.name());
         boolean dropped = false;
-        for (Voucher.Reward r : got) {
-            int amount = r.minAmount() == r.maxAmount() ? r.minAmount()
-                    : ThreadLocalRandom.current().nextInt(r.minAmount(), r.maxAmount() + 1);
+        for (int ri = 0; ri < got.size(); ri++) {
+            Voucher.Reward r = got.get(ri);
+            int amount = amounts.get(ri);
             String itemName;
             if (r.kind().equals("kit")) {
                 // GenKits gives the kit (its look, its origin tag); once per voucher opened
@@ -456,6 +468,40 @@ public final class GenVoucherPlugin extends JavaPlugin {
         }
         if (dropped) messages.send(p, "inventory-full");
         p.playSound(p.getLocation(), cfg.str("open-sound", "entity.player.levelup").toLowerCase(Locale.ROOT), 1f, 1.2f);
+    }
+
+    /**
+     * Whether every item of the rolled rewards fits into the bag once the voucher is gone: tried on a copy of the
+     * bag. Commands (permissions) take no room; a kit counts with its items.
+     */
+    private boolean fits(Player p, org.bukkit.inventory.EquipmentSlot hand, List<Voucher.Reward> got, List<Integer> amounts) {
+        ItemStack[] bag = p.getInventory().getStorageContents();
+        org.bukkit.inventory.Inventory sim = Bukkit.createInventory(null, 36);
+        for (int i = 0; i < bag.length && i < 36; i++) sim.setItem(i, bag[i] == null ? null : bag[i].clone());
+        if (hand == org.bukkit.inventory.EquipmentSlot.HAND) {
+            int slot = p.getInventory().getHeldItemSlot();
+            ItemStack h = sim.getItem(slot);
+            if (h != null) {
+                if (h.getAmount() <= 1) sim.setItem(slot, null);
+                else h.setAmount(h.getAmount() - 1);
+            }
+        }
+        for (int i = 0; i < got.size(); i++) {
+            Voucher.Reward r = got.get(i);
+            int amount = amounts.get(i);
+            List<ItemStack> items = new ArrayList<>();
+            if (r.kind().equals("kit")) {
+                for (int n = 0; n < Math.max(1, amount); n++) for (ItemStack it : kitItems(r)) if (it != null) items.add(it.clone());
+            } else if (!r.kind().equals("command")) {
+                // no owner: only the look / stacking matters here, nothing is stamped
+                ItemStack it = build(r, amount, null);
+                if (it == null) continue;
+                int copies = it.getAmount() >= amount ? 1 : amount;
+                for (int n = 0; n < copies; n++) items.add(it.clone());
+            }
+            for (ItemStack it : items) if (!sim.addItem(it).isEmpty()) return false;
+        }
+        return true;
     }
 
     /** Into the inventory; what does not fit drops at the player's feet. True when something dropped. */
