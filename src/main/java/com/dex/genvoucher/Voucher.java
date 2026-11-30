@@ -54,7 +54,8 @@ public record Voucher(String id, Type type, int picks, boolean unique, String ma
     /** One reward line. {@code kind}: gear, gear-template, gencore, voucher, command, item, kit (GenKits kit id). */
     public record Reward(String id, int weight, String kind, String spec, int minAmount, int maxAmount, boolean rare,
                          String material, Map<String, Integer> enchants, String displayMaterial, String displayName,
-                         List<String> commands, String ownedPermission, String loreName) {
+                         List<String> commands, String ownedPermission, String loreName, List<String> displayLore,
+                         boolean displayGlint) {
 
         static Reward read(String voucher, String id, Cfg r, Logger log) {
             String kind = null;
@@ -97,7 +98,9 @@ public record Voucher(String id, Type type, int picks, boolean unique, String ma
                     Map.copyOf(ench), r.str("display.material", "PAPER"), r.str("display.name", ""), commands,
                     // owner 30/11/2026: owned-permission = left out for a player who has it (random Gói quà, Premium Pass);
                     // lore-name = the line in the voucher lore ("Money Buff (30 phút)")
-                    r.str("owned-permission", "").trim(), r.str("lore-name", ""));
+                    r.str("owned-permission", "").trim(), r.str("lore-name", ""),
+                    // display.lore / display.glint (owner 30/11/2026: the crate keys look like the real keys)
+                    r.list("display.lore"), r.bool("display.glint", false));
         }
 
         public String amountText() {

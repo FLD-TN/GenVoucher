@@ -160,14 +160,37 @@ rewards:
     weight: 3
     rare: true
     voucher: 'bo-koth-dac-biet'
-  # Chìa khoá crate (ExcellentCrates): sửa id chìa trong lệnh cho đúng server
+  # Chìa khoá crate (ExcellentCrates, chìa ảo từ 30/11/2026): vote = Rương Vote, season = Rương Warlord.
+  # Tên / lore giống chìa thật của server (keys/*.yml)
   vote-key:
     weight: 100
     amount: 1-2
     command: 'crate key give %player% vote %amount%'
-    display: { material: TRIPWIRE_HOOK, name: '&bVoting Crate Key' }
-  eternal-key:
+    display:
+      material: TRIPWIRE_HOOK
+      name: '&e&lᴋᴇʏ ▶ &#FFB3C7&lʀươɴɢ ᴠᴏᴛᴇ'
+      glint: true
+      lore:
+        - ''
+        - '&#FFD166Thông tin:'
+        - '&#BFC7D5Dùng để mở &#FFB3C7&lʀươɴɢ ᴠᴏᴛᴇ'
+        - '&#BFC7D5ở &8(&#E6E632/warp crate&8)'
+        - ''
+        - '&#BFC7D5Chìa ảo: cộng thẳng vào'
+        - '&#BFC7D5tài khoản, không chiếm túi.'
+  warlord-key:
     weight: 2
     rare: true
-    command: 'crate key give %player% eternal %amount%'
-    display: { material: TRIPWIRE_HOOK, name: '&6Eternal Crate Key' }
+    command: 'crate key give %player% season %amount%'
+    display:
+      material: TRIPWIRE_HOOK
+      name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ'
+      glint: true
+      lore:
+        - ''
+        - '&#FFD166Thông tin:'
+        - '&#BFC7D5Dùng để mở &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ'
+        - '&#BFC7D5ở &8(&#E6E632/warp crate&8)'
+        - ''
+        - '&#BFC7D5Chìa ảo: cộng thẳng vào'
+        - '&#BFC7D5tài khoản, không chiếm túi.'

@@ -312,6 +312,8 @@ public final class GenVoucherPlugin extends JavaPlugin {
             it = new ItemStack(material(r.displayMaterial(), Material.PAPER));
             ItemMeta meta = it.getItemMeta();
             meta.displayName(Text.color(r.displayName().isEmpty() ? "&f" + r.id() : r.displayName()));
+            if (!r.displayLore().isEmpty()) meta.lore(Text.color(r.displayLore()));
+            if (r.displayGlint()) meta.setEnchantmentGlintOverride(true);
             it.setItemMeta(meta);
         }
         return it;
