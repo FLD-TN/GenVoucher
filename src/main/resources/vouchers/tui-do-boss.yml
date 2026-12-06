@@ -81,9 +81,6 @@ rewards:
   repair-all:
     weight: 40
     gencore: 'tactical repair-all'
-  rune:
-    weight: 35
-    gencore: 'tactical instant-enchantment-rune'
   smoke-bomb:
     weight: 40
     amount: 2-3
@@ -91,9 +88,6 @@ rewards:
   escape-tower:
     weight: 30
     gencore: 'tactical escape-tower'
-  recall-beacon:
-    weight: 25
-    gencore: 'tactical recall-beacon'
   random-totem:
     weight: 60
     voucher: 'totem-ngau-nhien'
@@ -117,9 +111,6 @@ rewards:
     weight: 10
     gencore: 'bomb rpg'
   # Generators
-  upgrade-token:
-    weight: 30
-    gencore: 'tactical generator-upgrade-token'
   gen-common:
     weight: 50
     voucher: 'may-thuong'
@@ -134,11 +125,44 @@ rewards:
     weight: 1
     rare: true
     voucher: 'may-huyen-thoai'
-  # quà hiếm
-  koth-set:
-    weight: 2
+  # netherite (cùng enchant với Hòm KOTH)
+  netherite-helmet:
+    weight: 8
+    gear:
+      material: NETHERITE_HELMET
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-chestplate:
+    weight: 8
+    gear:
+      material: NETHERITE_CHESTPLATE
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-leggings:
+    weight: 8
+    gear:
+      material: NETHERITE_LEGGINGS
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-boots:
+    weight: 8
+    gear:
+      material: NETHERITE_BOOTS
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-sword:
+    weight: 6
     rare: true
-    voucher: 'bo-koth-dac-biet'
+    gear:
+      material: NETHERITE_SWORD
+      enchants:
+        sharpness: 6
+        fire_aspect: 3
+        unbreaking: 4
   # chìa crate (chìa ảo, tên / lore như chìa thật)
   vote-key:
     weight: 90
