@@ -42,7 +42,7 @@ public final class GenVoucherPlugin extends JavaPlugin {
             "warlord-conqueror", "warlord-vanguard", "warlord-weapon", "warlord-gear",
             "phieu-premium-pass", "goi-buff", "goi-qua-ngau-nhien",
             "phieu-hoa-tiet-ngau-nhien", "phieu-hoa-tiet-host", "phieu-hoa-tiet-shaper", "phieu-hoa-tiet-wild",
-            "warlord-upgrade", "tui-do-boss");
+            "warlord-upgrade", "tui-do-boss", "hom-cau-ca-dong", "hom-cau-ca-bac", "hom-cau-ca-vang");
     /** The defaults of 0.1.0 (a server that has its vouchers folder already got them). */
     private static final List<String> FIRST_DEFAULTS = DEFAULTS.subList(0, 8);
 

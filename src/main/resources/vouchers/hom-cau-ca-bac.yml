@@ -1,0 +1,192 @@
+# Voucher Hòm Câu Cá Bạc (quà Giải Câu Cá hạng 2, CustomFishing contents/competition). Owner 06/12/2026: 3 loại hòm theo hạng,
+#   quà: chìa crate, phiếu Generators, buff + vật phẩm GenCore, set kim cương / netherite, bùa, bom.
+# type: LOOTBOX (mở ra picks phần thưởng theo weight, unique-picks: false = có thể trùng),
+#   RANDOM (1 phần thưởng theo weight), FIXED (mọi phần thưởng).
+# Phần thưởng: gear (material + enchants, kiểu hiển thị GenItems), gear-template ('ARMOR:id' của GenItems),
+#   gencore ('gen <id>', 'totem <id>', 'tactical <id>', 'bomb <id>', 'block <id>'...), voucher (<id> voucher khác),
+#   command (lệnh console, %player% %amount%, kèm display để hiện trong menu), item (item vanilla).
+# weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
+# combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
+type: LOOTBOX
+picks: 4
+unique-picks: false
+material: CHEST
+name: '&#D7DEE8Hòm Câu Cá Bạc'
+glint: true
+lore-top:
+  - '&7Quà Giải Câu Cá hạng 2'
+  - '&7Mở ra nhận ngẫu nhiên &f4 &7món quà'
+combat-block: true
+rewards:
+  # set kim cương
+  diamond-helmet:
+    weight: 30
+    gear:
+      material: DIAMOND_HELMET
+      enchants:
+        protection: 4
+        unbreaking: 3
+  diamond-chestplate:
+    weight: 30
+    gear:
+      material: DIAMOND_CHESTPLATE
+      enchants:
+        protection: 4
+        unbreaking: 3
+  diamond-leggings:
+    weight: 30
+    gear:
+      material: DIAMOND_LEGGINGS
+      enchants:
+        protection: 4
+        unbreaking: 3
+  diamond-boots:
+    weight: 30
+    gear:
+      material: DIAMOND_BOOTS
+      enchants:
+        protection: 4
+        unbreaking: 3
+  diamond-sword:
+    weight: 25
+    gear:
+      material: DIAMOND_SWORD
+      enchants:
+        sharpness: 5
+        unbreaking: 3
+  # set netherite (cùng enchant với Hòm KOTH)
+  netherite-helmet:
+    weight: 6
+    rare: true
+    gear:
+      material: NETHERITE_HELMET
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-chestplate:
+    weight: 6
+    rare: true
+    gear:
+      material: NETHERITE_CHESTPLATE
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-leggings:
+    weight: 6
+    rare: true
+    gear:
+      material: NETHERITE_LEGGINGS
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-boots:
+    weight: 6
+    rare: true
+    gear:
+      material: NETHERITE_BOOTS
+      enchants:
+        protection: 5
+        unbreaking: 4
+  netherite-sword:
+    weight: 4
+    rare: true
+    gear:
+      material: NETHERITE_SWORD
+      enchants:
+        sharpness: 6
+        fire_aspect: 3
+        unbreaking: 4
+  # phiếu Generators
+  gen-common:
+    weight: 45
+    voucher: 'may-thuong'
+  gen-rare:
+    weight: 22
+    voucher: 'may-hiem'
+  gen-epic:
+    weight: 5
+    rare: true
+    voucher: 'may-su-thi'
+  gen-legendary:
+    weight: 1
+    rare: true
+    voucher: 'may-huyen-thoai'
+  # buff + vật phẩm GenCore
+  random-totem:
+    weight: 55
+    voucher: 'totem-ngau-nhien'
+  repair-all:
+    weight: 30
+    gencore: 'tactical repair-all'
+  smoke-bomb:
+    weight: 30
+    amount: 2-3
+    gencore: 'tactical smoke-bomb'
+  escape-tower:
+    weight: 22
+    gencore: 'tactical escape-tower'
+  rune:
+    weight: 20
+    gencore: 'tactical instant-enchantment-rune'
+  # bùa (GenPets)
+  pet-box:
+    weight: 35
+    command: 'genbua box %player% random %amount%'
+    display:
+      material: NOTE_BLOCK
+      name: '&#FFB3C1&lHộp Bùa Ngẫu Nhiên'
+      lore:
+        - ''
+        - '&#BFC7D5Mở ra nhận 1 bùa ngẫu nhiên'
+  # bom
+  grenade:
+    weight: 40
+    amount: 2-4
+    gencore: 'bomb grenade'
+  tnt:
+    weight: 40
+    amount: 2-4
+    gencore: 'bomb tnt'
+  landmine:
+    weight: 22
+    amount: 2
+    gencore: 'bomb landmine'
+  c4:
+    weight: 14
+    gencore: 'bomb c4'
+  rpg:
+    weight: 9
+    gencore: 'bomb rpg'
+  # chìa crate (chìa ảo, tên / lore như chìa thật)
+  vote-key:
+    weight: 90
+    amount: 1-2
+    command: 'crate key give %player% vote %amount%'
+    display:
+      material: TRIPWIRE_HOOK
+      name: '&e&lᴋᴇʏ ▶ &#FFB3C7&lʀươɴɢ ᴠᴏᴛᴇ'
+      glint: true
+      lore:
+        - ''
+        - '&#FFD166Thông tin:'
+        - '&#BFC7D5Dùng để mở &#FFB3C7&lʀươɴɢ ᴠᴏᴛᴇ'
+        - '&#BFC7D5ở &8(&#E6E632/warp crate&8)'
+        - ''
+        - '&#BFC7D5Chìa ảo: cộng thẳng vào'
+        - '&#BFC7D5tài khoản, không chiếm túi.'
+  warlord-key:
+    weight: 2
+    rare: true
+    command: 'crate key give %player% season %amount%'
+    display:
+      material: TRIPWIRE_HOOK
+      name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ'
+      glint: true
+      lore:
+        - ''
+        - '&#FFD166Thông tin:'
+        - '&#BFC7D5Dùng để mở &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ'
+        - '&#BFC7D5ở &8(&#E6E632/warp crate&8)'
+        - ''
+        - '&#BFC7D5Chìa ảo: cộng thẳng vào'
+        - '&#BFC7D5tài khoản, không chiếm túi.'
