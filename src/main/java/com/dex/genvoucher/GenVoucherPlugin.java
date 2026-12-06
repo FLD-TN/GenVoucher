@@ -106,6 +106,7 @@ public final class GenVoucherPlugin extends JavaPlugin {
         messages = new Messages(Cfg.load(this, "messages.yml"));
         File dir = new File(getDataFolder(), "vouchers");
         offerDefaults(dir);
+        Upgrade.vouchers(this, dir);
         Map<String, Voucher> out = new LinkedHashMap<>();
         File[] files = dir.listFiles((d, n) -> n.toLowerCase(Locale.ROOT).endsWith(".yml"));
         if (files != null) {

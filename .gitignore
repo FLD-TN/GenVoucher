@@ -3,3 +3,4 @@ build/
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
 ServerFile/
+ServerFile-moi/
