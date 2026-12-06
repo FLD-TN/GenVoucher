@@ -128,6 +128,7 @@ rewards:
   # netherite (cùng enchant với Hòm KOTH)
   netherite-helmet:
     weight: 8
+    rare: true
     gear:
       material: NETHERITE_HELMET
       enchants:
@@ -135,6 +136,7 @@ rewards:
         unbreaking: 4
   netherite-chestplate:
     weight: 8
+    rare: true
     gear:
       material: NETHERITE_CHESTPLATE
       enchants:
@@ -142,6 +144,7 @@ rewards:
         unbreaking: 4
   netherite-leggings:
     weight: 8
+    rare: true
     gear:
       material: NETHERITE_LEGGINGS
       enchants:
@@ -149,6 +152,7 @@ rewards:
         unbreaking: 4
   netherite-boots:
     weight: 8
+    rare: true
     gear:
       material: NETHERITE_BOOTS
       enchants:
