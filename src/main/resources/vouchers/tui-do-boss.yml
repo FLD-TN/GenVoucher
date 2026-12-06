@@ -9,7 +9,7 @@
 type: LOOTBOX
 picks: 4
 unique-picks: false
-material: BUNDLE
+material: CHEST
 name: '&cTúi Đồ Boss'
 glint: true
 lore-top:
