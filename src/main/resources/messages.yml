@@ -10,7 +10,7 @@ received: '&#7CFC9A✔ Bạn nhận được %voucher%'
 inventory-full: '&#FFD166(!) Túi đồ đầy, phần thưởng đã rơi ra đất'
 # Túi không đủ chỗ cho phần thưởng: không mở được, phiếu còn nguyên
 inventory-full-open: '&#FF6B6B✘ Túi đồ không đủ chỗ trống, hãy dọn bớt rồi mở lại'
-in-combat: '&#FF6B6B✘ Không thể sử dụng vật phẩm này khi đang ở trạng thái giao tranh.'
+in-combat: '&#FF6B6B✘ Không thể sử dụng vật phẩm này khi đang giao tranh. Thử lại sau &f%seconds% giây'
 cooldown: '&#FF6B6B✘ Vật phẩm đang hồi. Thử lại sau &f%seconds% giây'
 empty: '&#FF6B6B✘ Voucher này chưa có phần thưởng'
 # Mọi phần thưởng của phiếu đã sở hữu (owned-permission), phiếu không bị mất. Phiếu có owned-message thì dùng câu đó

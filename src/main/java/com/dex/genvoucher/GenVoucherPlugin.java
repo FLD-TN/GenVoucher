@@ -392,7 +392,7 @@ public final class GenVoucherPlugin extends JavaPlugin {
     /** Right click: checks, takes one voucher from the hand, gives the rewards. */
     public void open(Player p, Voucher v, org.bukkit.inventory.EquipmentSlot hand) {
         if (v.combatBlock() && GenMenuApi.inCombat(p)) {
-            messages.send(p, "in-combat");
+            messages.send(p, "in-combat", "seconds", GenMenuApi.combatSecondsLeft(p));
             return;
         }
         String ck = p.getUniqueId() + ":" + v.id();
