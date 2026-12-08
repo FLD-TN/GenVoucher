@@ -118,7 +118,7 @@ rewards:
   rpg:
     weight: 10
     gencore: 'bomb rpg'
-  # Generators
+  # Generators (owner 09/12: Túi Đồ Boss cao nhất là Ocean Generator, không ra Star / Light / Mystic)
   gen-common:
     weight: 50
     voucher: 'may-thuong'
@@ -129,10 +129,10 @@ rewards:
     weight: 6
     rare: true
     voucher: 'may-su-thi'
-  gen-legendary:
+  gen-ocean:
     weight: 1
     rare: true
-    voucher: 'may-huyen-thoai'
+    gencore: 'gen heart_of_the_sea'
   # netherite (cùng enchant với Hòm KOTH)
   netherite-helmet:
     weight: 8
