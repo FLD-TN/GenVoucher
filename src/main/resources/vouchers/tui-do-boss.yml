@@ -81,9 +81,10 @@ rewards:
     amount: 4-8
     item:
       material: GOLDEN_APPLE
+  # 09/12: 1-3 viên, weight 45 = khoảng 5% mỗi món
   ender-pearl:
-    weight: 60
-    amount: 4-8
+    weight: 45
+    amount: 1-3
     item:
       material: ENDER_PEARL
   repair-all:
