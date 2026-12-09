@@ -1,0 +1,36 @@
+# Voucher Gói Bom Noel (sự kiện Giáng Sinh 15/12/2026 - 04/01/2027, đổi ở Cửa Hàng Noel / Hòm Bắc Cực).
+# type: LOOTBOX (mở ra picks phần thưởng theo weight, unique-picks: false = có thể trùng),
+#   RANDOM (1 phần thưởng theo weight), FIXED (mọi phần thưởng).
+# Phần thưởng: gear (material + enchants, kiểu hiển thị GenItems), gear-template ('ARMOR:id' của GenItems),
+#   gencore ('gen <id>', 'totem <id>', 'tactical <id>', 'bomb <id>', 'block <id>'...), voucher (<id> voucher khác),
+#   command (lệnh console, %player% %amount%, kèm display để hiện trong menu), item (item vanilla).
+# weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
+# combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
+# 3 lượt bom thường, số lượng nhỏ (không có RPG).
+type: LOOTBOX
+picks: 3
+unique-picks: false
+material: TNT
+name: '&#FF6B6BGói Bom Noel'
+glint: true
+lore-top:
+  - '&7Quà sự kiện Giáng Sinh'
+  - '&7Mở ra nhận ngẫu nhiên &f3 &7lượt bom'
+combat-block: true
+rewards:
+  tnt:
+    weight: 40
+    amount: 1-2
+    gencore: 'bomb tnt'
+  grenade:
+    weight: 35
+    amount: 1-2
+    gencore: 'bomb grenade'
+  landmine:
+    weight: 15
+    amount: 1
+    gencore: 'bomb landmine'
+  c4:
+    weight: 10
+    amount: 1
+    gencore: 'bomb c4'
