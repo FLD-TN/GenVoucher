@@ -42,7 +42,8 @@ public final class GenVoucherPlugin extends JavaPlugin {
             "warlord-conqueror", "warlord-vanguard", "warlord-weapon", "warlord-gear",
             "phieu-premium-pass", "goi-buff", "goi-qua-ngau-nhien",
             "phieu-hoa-tiet-ngau-nhien", "phieu-hoa-tiet-host", "phieu-hoa-tiet-shaper", "phieu-hoa-tiet-wild",
-            "warlord-upgrade", "tui-do-boss", "hom-cau-ca-dong", "hom-cau-ca-bac", "hom-cau-ca-vang");
+            "warlord-upgrade", "tui-do-boss", "hom-cau-ca-dong", "hom-cau-ca-bac", "hom-cau-ca-vang",
+            "tui-do-boss-top2", "tui-do-boss-top3", "tui-do-boss-top4", "tui-do-boss-top5");
     /** The defaults of 0.1.0 (a server that has its vouchers folder already got them). */
     private static final List<String> FIRST_DEFAULTS = DEFAULTS.subList(0, 8);
 
@@ -108,6 +109,7 @@ public final class GenVoucherPlugin extends JavaPlugin {
         offerDefaults(dir);
         Upgrade.vouchers(this, dir);
         Map<String, Voucher> out = new LinkedHashMap<>();
+        Map<String, String> rewardsFrom = new LinkedHashMap<>();
         File[] files = dir.listFiles((d, n) -> n.toLowerCase(Locale.ROOT).endsWith(".yml"));
         if (files != null) {
             java.util.Arrays.sort(files);
@@ -115,7 +117,19 @@ public final class GenVoucherPlugin extends JavaPlugin {
                 String id = f.getName().substring(0, f.getName().length() - 4).toLowerCase(Locale.ROOT);
                 Cfg c = Cfg.load(this, "vouchers/" + f.getName());
                 out.put(id, Voucher.read(id, c, getLogger()));
+                String from = c.str("rewards-from", "").trim().toLowerCase(Locale.ROOT);
+                if (!from.isEmpty()) rewardsFrom.put(id, from);
             }
+        }
+        // rewards-from: <id> = use that voucher's reward list (its own rewards: are ignored), one level only
+        for (Map.Entry<String, String> e : rewardsFrom.entrySet()) {
+            Voucher src = out.get(e.getValue());
+            if (src == null || rewardsFrom.containsKey(e.getValue())) {
+                getLogger().warning("[vouchers/" + e.getKey() + ".yml] rewards-from: '" + e.getValue()
+                        + "' is not a voucher with its own rewards, left as is");
+                continue;
+            }
+            out.put(e.getKey(), out.get(e.getKey()).withRewards(src.rewards()));
         }
         vouchers = out;
     }

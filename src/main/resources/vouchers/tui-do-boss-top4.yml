@@ -1,0 +1,13 @@
+# Túi Đồ Boss top 4 sát thương (owner 09/12/2026). Quà = danh sách của tui-do-boss (rewards-from), chỉ khác
+# số món: top 1 5 món, top 2 4, top 3 3, top 4 2, top 5 1. Sửa quà thì sửa tui-do-boss.yml.
+type: LOOTBOX
+picks: 2
+unique-picks: false
+rewards-from: tui-do-boss
+material: CHEST
+name: '&cTúi Đồ Boss Top 4'
+glint: true
+lore-top:
+  - '&7Quà top 4 sát thương boss thế giới'
+  - '&7Mở ra nhận ngẫu nhiên &f2 &7món quà'
+combat-block: true

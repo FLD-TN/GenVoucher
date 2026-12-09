@@ -1,6 +1,7 @@
 # Voucher Túi Đồ Boss (quà boss thế giới). Owner 06/12/2026: 4 món ngẫu nhiên từ nhiều loại quà (giáp kim cương chỉ là
 #   quà lót để chia tỉ lệ). Tỉ lệ mỗi món = weight / tổng weight; quà dưới 1% có rare: true (báo cả server).
-# type: LOOTBOX (mở ra picks phần thưởng theo weight,
+# # 09/12: túi top 1 (5 món); top 2-5 = tui-do-boss-top2..5 (4, 3, 2, 1 món) dùng chung quà bằng rewards-from
+type: LOOTBOX (mở ra picks phần thưởng theo weight,
 #   unique-picks: false = có thể trùng), RANDOM (1 phần thưởng theo weight), FIXED (mọi phần thưởng).
 # Phần thưởng: gear (material + enchants, kiểu hiển thị GenItems), gear-template ('ARMOR:id' của GenItems),
 #   gencore ('gen <id>', 'totem <id>', 'tactical <id>', 'bomb <id>', 'block <id>'...), voucher (<id> voucher khác),
@@ -8,14 +9,14 @@
 # weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
 # combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
 type: LOOTBOX
-picks: 4
+picks: 5
 unique-picks: false
 material: CHEST
-name: '&cTúi Đồ Boss'
+name: '&cTúi Đồ Boss Top 1'
 glint: true
 lore-top:
-  - '&7Quà khi hạ boss thế giới'
-  - '&7Mở ra nhận ngẫu nhiên &f4 &7món quà'
+  - '&7Quà top 1 sát thương boss thế giới'
+  - '&7Mở ra nhận ngẫu nhiên &f5 &7món quà'
 combat-block: true
 rewards:
   # quà lót: giáp kim cương

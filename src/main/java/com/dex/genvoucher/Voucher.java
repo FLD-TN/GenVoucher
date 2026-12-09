@@ -19,6 +19,12 @@ public record Voucher(String id, Type type, int picks, boolean unique, String ma
 
     public enum Type { LOOTBOX, RANDOM, FIXED }
 
+    /** Same voucher with the rewards of another one ({@code rewards-from}, owner 09/12/2026: boss bags per rank). */
+    public Voucher withRewards(List<Reward> other) {
+        return new Voucher(id, type, picks, unique, material, itemModel, name, loreTop, loreBottom, glint, combatBlock,
+                cooldownSeconds, List.copyOf(other), contentsHead, rewardLine, showRewards, ownedMessage);
+    }
+
     public int totalWeight() {
         int t = 0;
         for (Reward r : rewards) t += r.weight();
