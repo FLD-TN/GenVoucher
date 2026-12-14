@@ -1,4 +1,4 @@
-# Voucher Túi Đồ Noel (sự kiện Giáng Sinh 15/12/2026 - 04/01/2027, đổi ở Cửa Hàng Noel của GenNoel).
+# Voucher Túi Đồ Noel (sự kiện Giáng Sinh 14/12/2026 - 04/01/2027, đổi ở Cửa Hàng Noel của GenNoel).
 # type: LOOTBOX (mở ra picks phần thưởng theo weight, unique-picks: false = có thể trùng),
 #   RANDOM (1 phần thưởng theo weight), FIXED (mọi phần thưởng).
 # Phần thưởng: gear (material + enchants, kiểu hiển thị GenItems), gear-template ('ARMOR:id' của GenItems),
