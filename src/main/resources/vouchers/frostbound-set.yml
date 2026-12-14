@@ -1,0 +1,31 @@
+# Hòm Frostbound (chủ server 14/12/2026, giống Warlord Conqueror Set): mở ra nhận đủ 4 món bộ Frostbound.
+# Phát: /gv give <người> frostbound-set [số]. Đồ lấy từ GenItems (items/ARMOR.yml frostbound_*, sets.yml frostbound).
+# Lore hiệu ứng bộ khớp sets.yml frostbound + config.yml frost của GenItems: sửa số ở đó thì sửa luôn ở đây.
+type: FIXED
+material: CHEST
+name: '&#E8F7FF&lꜰ&#DBF0FD&lʀ&#CEE9FC&lᴏ&#C0E2FA&lꜱ&#B3DBF9&lᴛ&#A6D4F7&lʙ&#99CCF6&lᴏ&#8CC5F4&lᴜ&#7FBEF2&lɴ&#72B7F1&lᴅ &#64B0EF&lꜱ&#57A9EE&lᴇ&#4AA2EC&lᴛ'
+glint: true
+lore-top:
+  - '&7Bộ trang bị đặc biệt'
+contents-head: '&#83C6F9&lGồm có'
+reward-line: ' &#83C6F9• &f%item%'
+lore-bottom:
+  - '&#83C6F9&lHiệu ứng bộ:'
+  - '&#83C6F9• &f[2] &7Gây thêm &c+15% &7sát thương lên kẻ địch'
+  - '&#83C6F9• &f[3] &7Nhận ít hơn &c15% &7sát thương từ người chơi'
+  - '&#83C6F9• &f[4] &7Giáp Băng: máu dưới &b30% &7thì được'
+  - '&7  hấp thụ &e4 ❤ &7trong 6 giây (hồi 90 giây)'
+combat-block: true
+rewards:
+  helmet:
+    weight: 1
+    gear-template: 'ARMOR:frostbound_helmet'
+  chestplate:
+    weight: 1
+    gear-template: 'ARMOR:frostbound_chestplate'
+  leggings:
+    weight: 1
+    gear-template: 'ARMOR:frostbound_leggings'
+  boots:
+    weight: 1
+    gear-template: 'ARMOR:frostbound_boots'

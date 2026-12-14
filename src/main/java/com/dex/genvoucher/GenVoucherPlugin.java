@@ -44,7 +44,7 @@ public final class GenVoucherPlugin extends JavaPlugin {
             "phieu-hoa-tiet-ngau-nhien", "phieu-hoa-tiet-host", "phieu-hoa-tiet-shaper", "phieu-hoa-tiet-wild",
             "warlord-upgrade", "tui-do-boss", "hom-cau-ca-dong", "hom-cau-ca-bac", "hom-cau-ca-vang",
             "tui-do-boss-top2", "tui-do-boss-top3", "tui-do-boss-top4", "tui-do-boss-top5",
-            "tui-do-noel", "goi-bom-noel");
+            "tui-do-noel", "goi-bom-noel", "frostbound-set");
     /** The defaults of 0.1.0 (a server that has its vouchers folder already got them). */
     private static final List<String> FIRST_DEFAULTS = DEFAULTS.subList(0, 8);
 
