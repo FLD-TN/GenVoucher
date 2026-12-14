@@ -6,69 +6,82 @@
 #   command (lệnh console, %player% %amount%, kèm display để hiện trong menu), item (item vanilla).
 # weight: tỉ lệ = weight / tổng weight. amount: số hoặc khoảng '1-2'. rare: true = báo toàn server khi ra.
 # combat-block: true = không mở được khi đang giao tranh. cooldown-seconds: giây chờ giữa 2 lần mở.
-# 1 món giáp kim cương ngẫu nhiên P2/U2 (nhiều) hoặc P3/U3 (ít). Yếu hơn Túi Đồ Boss.
+# 14/12/2026 (chủ server): 1 phần quà ngẫu nhiên: bộ giáp Netherite P2 / P3 / P4 (đủ 4 món), bộ Kim Cương P3
+# (tỉ lệ trung bình) hoặc kiếm Netherite Sắc Bén IV. Đồ phát qua GenItems (genitems give, kiểu hiển thị chuẩn).
 type: RANDOM
 material: CHEST
 name: '&#FF8FA3Túi Đồ Noel'
 glint: true
 lore-top:
   - '&7Quà sự kiện Giáng Sinh'
-  - '&7Mở ra nhận &f1 &7món giáp kim cương'
+  - '&7Mở ra nhận &f1 &7phần quà: bộ giáp'
+  - '&7đủ 4 món hoặc kiếm Netherite'
 combat-block: true
 rewards:
-  helmet-2:
-    weight: 20
-    gear:
-      material: DIAMOND_HELMET
-      enchants:
-        protection: 2
-        unbreaking: 2
-  chestplate-2:
-    weight: 20
-    gear:
+  netherite-p2:
+    weight: 35
+    command:
+      - 'genitems give %player% NETHERITE_HELMET 1 protection:2,unbreaking:2 source:noel'
+      - 'genitems give %player% NETHERITE_CHESTPLATE 1 protection:2,unbreaking:2 source:noel'
+      - 'genitems give %player% NETHERITE_LEGGINGS 1 protection:2,unbreaking:2 source:noel'
+      - 'genitems give %player% NETHERITE_BOOTS 1 protection:2,unbreaking:2 source:noel'
+    lore-name: '&#B8A6D9Bộ Netherite P2'
+    display:
+      material: NETHERITE_CHESTPLATE
+      name: '&#B8A6D9Bộ giáp Netherite P2'
+      lore:
+        - '&fĐủ 4 món: Mũ, Áo, Quần, Giày'
+        - '&fBảo Vệ II, Bền Bỉ II'
+  diamond-p3:
+    weight: 30
+    command:
+      - 'genitems give %player% DIAMOND_HELMET 1 protection:3,unbreaking:3 source:noel'
+      - 'genitems give %player% DIAMOND_CHESTPLATE 1 protection:3,unbreaking:3 source:noel'
+      - 'genitems give %player% DIAMOND_LEGGINGS 1 protection:3,unbreaking:3 source:noel'
+      - 'genitems give %player% DIAMOND_BOOTS 1 protection:3,unbreaking:3 source:noel'
+    lore-name: '&#7FE3F0Bộ Kim Cương P3'
+    display:
       material: DIAMOND_CHESTPLATE
-      enchants:
-        protection: 2
-        unbreaking: 2
-  leggings-2:
+      name: '&#7FE3F0Bộ giáp Kim Cương P3'
+      lore:
+        - '&fĐủ 4 món: Mũ, Áo, Quần, Giày'
+        - '&fBảo Vệ III, Bền Bỉ III'
+  sword-s4:
     weight: 20
-    gear:
-      material: DIAMOND_LEGGINGS
-      enchants:
-        protection: 2
-        unbreaking: 2
-  boots-2:
-    weight: 20
-    gear:
-      material: DIAMOND_BOOTS
-      enchants:
-        protection: 2
-        unbreaking: 2
-  helmet-3:
-    weight: 5
-    gear:
-      material: DIAMOND_HELMET
-      enchants:
-        protection: 3
-        unbreaking: 3
-  chestplate-3:
-    weight: 5
-    gear:
-      material: DIAMOND_CHESTPLATE
-      enchants:
-        protection: 3
-        unbreaking: 3
-  leggings-3:
-    weight: 5
-    gear:
-      material: DIAMOND_LEGGINGS
-      enchants:
-        protection: 3
-        unbreaking: 3
-  boots-3:
-    weight: 5
-    gear:
-      material: DIAMOND_BOOTS
-      enchants:
-        protection: 3
-        unbreaking: 3
+    command:
+      - 'genitems give %player% NETHERITE_SWORD 1 sharpness:4 source:noel'
+    lore-name: '&#FF8FA3Kiếm Netherite Sắc Bén IV'
+    display:
+      material: NETHERITE_SWORD
+      name: '&#FF8FA3Kiếm Netherite Sắc Bén IV'
+      lore:
+        - '&fSắc Bén IV'
+  netherite-p3:
+    weight: 12
+    command:
+      - 'genitems give %player% NETHERITE_HELMET 1 protection:3,unbreaking:3 source:noel'
+      - 'genitems give %player% NETHERITE_CHESTPLATE 1 protection:3,unbreaking:3 source:noel'
+      - 'genitems give %player% NETHERITE_LEGGINGS 1 protection:3,unbreaking:3 source:noel'
+      - 'genitems give %player% NETHERITE_BOOTS 1 protection:3,unbreaking:3 source:noel'
+    lore-name: '&#C9A3FFBộ Netherite P3'
+    display:
+      material: NETHERITE_CHESTPLATE
+      name: '&#C9A3FFBộ giáp Netherite P3'
+      lore:
+        - '&fĐủ 4 món: Mũ, Áo, Quần, Giày'
+        - '&fBảo Vệ III, Bền Bỉ III'
+  netherite-p4:
+    weight: 3
+    rare: true
+    command:
+      - 'genitems give %player% NETHERITE_HELMET 1 protection:4,unbreaking:4 source:noel'
+      - 'genitems give %player% NETHERITE_CHESTPLATE 1 protection:4,unbreaking:4 source:noel'
+      - 'genitems give %player% NETHERITE_LEGGINGS 1 protection:4,unbreaking:4 source:noel'
+      - 'genitems give %player% NETHERITE_BOOTS 1 protection:4,unbreaking:4 source:noel'
+    lore-name: '&#FFD166Bộ Netherite P4'
+    display:
+      material: NETHERITE_CHESTPLATE
+      name: '&#FFD166Bộ giáp Netherite P4'
+      lore:
+        - '&fĐủ 4 món: Mũ, Áo, Quần, Giày'
+        - '&fBảo Vệ IV, Bền Bỉ IV'
